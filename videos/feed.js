@@ -2,24 +2,57 @@
 const feed = document.querySelector('#feed');
 const counter = document.querySelector('#counter');
 let all = [], shown = [], observer;
+let visibleCards = new Map();
+let youtubeApi;
+const players = new Map();
+function loadYoutubeApi() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (!youtubeApi) youtubeApi = new Promise((resolve,reject) => {
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.onerror = () => reject(new Error('Player indisponível'));
+    document.head.append(script);
+  });
+  return youtubeApi;
+}
+const playback = window.RDCVideoPlayback.create({
+  start: (card, muted) => play(card, shown[Number(card.dataset.index)], muted),
+  stop: () => stopPlayers(),
+  change: card => {counter.textContent = `${Number(card.dataset.index) + 1} / ${shown.length}`;}
+});
+playback.setVisible(!document.hidden);
 const element = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-function stopPlayers() { document.querySelectorAll('.player,.close').forEach(e => e.remove()); }
-function play(card, item) {
+function stopPlayers() {
+  for (const player of players.values()) { try {player.destroy();} catch {} }
+  players.clear();
+  document.querySelectorAll('.player,.close').forEach(e => e.remove());
+}
+function play(card, item, muted = false) {
   stopPlayers();
   const player = element('div', 'player');
   const iframe = element('iframe');
   iframe.title = `Vídeo de ${item.title}`;
-  iframe.src = `https://www.youtube-nocookie.com/embed/${item.videoId}?autoplay=1&playsinline=1&rel=0`;
+  iframe.src = `https://www.youtube-nocookie.com/embed/${item.videoId}?autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
   iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   iframe.allowFullscreen = true;
   iframe.referrerPolicy = 'strict-origin-when-cross-origin';
   player.append(iframe);
   const close = element('button', 'close', '✕ Fechar vídeo');
-  close.onclick = () => { stopPlayers(); card.querySelector('.start').focus(); };
+  close.onclick = () => { playback.pause(); card.querySelector('.start').focus(); };
   card.append(player, close);
+  loadYoutubeApi().then(YT => {
+    if (!iframe.isConnected || document.hidden) return;
+    const controller = new YT.Player(iframe, {events:{onReady:event => {
+      if (!iframe.isConnected || document.hidden) return;
+      if (muted) event.target.mute(); else event.target.unMute();
+      event.target.playVideo();
+    }}});
+    players.set(iframe,controller);
+  }).catch(() => { /* The embedded player's native play button remains available. */ });
 }
 function render(category = '') {
-  stopPlayers(); observer?.disconnect();
+  observer?.disconnect(); playback.clear(); visibleCards.clear();
   shown = all.filter(p => !category || p.categoryId === category);
   feed.replaceChildren();
   for (const [index, item] of shown.entries()) {
@@ -27,7 +60,7 @@ function render(category = '') {
     card.setAttribute('aria-label', `${index + 1} de ${shown.length}: ${item.title}`);
     const image = element('img', 'poster'); image.src = item.image; image.alt = item.title; image.loading = index ? 'lazy' : 'eager';
     const start = element('button', 'start', '▶'); start.setAttribute('aria-label', `Assistir: ${item.title}`);
-    start.append(element('span', '', 'Toque para assistir')); start.onclick = () => play(card, item);
+    start.append(element('span', '', 'Toque se não iniciar')); start.onclick = () => playback.manual(card);
     const details = element('div', 'details');
     const offer = element('a', 'offer', 'Ver oferta'); offer.href = item.affiliate; offer.target = '_blank'; offer.rel = 'sponsored noopener noreferrer'; offer.append(element('span', '', '↗'));
     const secondary = element('div', 'secondary');
@@ -38,11 +71,26 @@ function render(category = '') {
     card.append(image, element('div', 'shade'), element('span', 'tag', item.category), start, details); feed.append(card);
   }
   feed.scrollTo({top:0, behavior:'instant'}); counter.textContent = `1 / ${shown.length}`;
-  observer = new IntersectionObserver(entries => { for (const entry of entries) if (entry.isIntersecting && entry.intersectionRatio > .6) { stopPlayers(); counter.textContent = `${Number(entry.target.dataset.index) + 1} / ${shown.length}`; } }, {root:feed, threshold:.65});
+  observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && entry.intersectionRatio >= .65) visibleCards.set(entry.target,entry.intersectionRatio);
+      else visibleCards.delete(entry.target);
+    }
+    const current = [...visibleCards].sort((a,b) => b[1]-a[1])[0]?.[0] || null;
+    playback.select(current);
+  }, {root:feed, threshold:[0,.65]});
   feed.querySelectorAll('.card').forEach(card => observer.observe(card));
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopPlayers(); });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') stopPlayers(); if (event.target !== feed) return; if (['ArrowDown', 'ArrowUp'].includes(event.key)) {event.preventDefault();feed.scrollBy({top:feed.clientHeight * (event.key === 'ArrowDown' ? 1 : -1)});} });
+document.addEventListener('visibilitychange', () => playback.setVisible(!document.hidden));
+window.addEventListener('pagehide', () => playback.setVisible(false));
+document.addEventListener('keydown', event => { if (event.key === 'Escape') playback.pause(); if (event.target !== feed) return; if (['ArrowDown', 'ArrowUp'].includes(event.key)) {event.preventDefault();feed.scrollBy({top:feed.clientHeight * (event.key === 'ArrowDown' ? 1 : -1)});} });
+const autoButton = document.querySelector('#autoplay');
+autoButton.addEventListener('click', () => {
+  const enabled = autoButton.getAttribute('aria-pressed') !== 'true';
+  autoButton.setAttribute('aria-pressed',String(enabled));
+  autoButton.textContent = enabled ? 'Automático: ligado' : 'Automático: desligado';
+  playback.setAutomatic(enabled);
+});
 fetch('./dados.json').then(r => {if (!r.ok) throw Error();return r.json();}).then(data => {
   all = data;
   if (!Array.isArray(data) || !data.length) throw new Error('Sem vídeos disponíveis');

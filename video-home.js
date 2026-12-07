@@ -8,7 +8,7 @@
     host.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#0b1010;';
     const frame = document.createElement('iframe');
     frame.title = 'Ranking da Compra — feed de vídeos';
-    frame.src = '/videos/';
+    frame.src = '/videos/?v=20261207-2';
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     frame.style.cssText = 'width:100%;height:100%;border:0;display:block';
