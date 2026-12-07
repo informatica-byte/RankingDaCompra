@@ -19,7 +19,11 @@ function loadYoutubeApi() {
 const playback = window.RDCVideoPlayback.create({
   start: (card, muted) => play(card, shown[Number(card.dataset.index)], muted),
   stop: () => stopPlayers(),
-  change: card => {counter.textContent = `${Number(card.dataset.index) + 1} / ${shown.length}`;}
+  change: card => {
+    const index = Number(card.dataset.index);
+    counter.textContent = `${index + 1} / ${shown.length}`;
+    updateNavigation(index);
+  }
 });
 playback.setVisible(!document.hidden);
 const element = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
@@ -71,6 +75,7 @@ function render(category = '') {
     card.append(image, element('div', 'shade'), element('span', 'tag', item.category), start, details); feed.append(card);
   }
   feed.scrollTo({top:0, behavior:'instant'}); counter.textContent = `1 / ${shown.length}`;
+  updateNavigation(0);
   observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.isIntersecting && entry.intersectionRatio >= .65) visibleCards.set(entry.target,entry.intersectionRatio);
@@ -83,7 +88,23 @@ function render(category = '') {
 }
 document.addEventListener('visibilitychange', () => playback.setVisible(!document.hidden));
 window.addEventListener('pagehide', () => playback.setVisible(false));
-document.addEventListener('keydown', event => { if (event.key === 'Escape') playback.pause(); if (event.target !== feed) return; if (['ArrowDown', 'ArrowUp'].includes(event.key)) {event.preventDefault();feed.scrollBy({top:feed.clientHeight * (event.key === 'ArrowDown' ? 1 : -1)});} });
+function updateNavigation(index) {
+  document.querySelector('#previous-video').disabled = index <= 0;
+  document.querySelector('#next-video').disabled = index >= shown.length - 1;
+}
+function moveVideo(direction) {
+  const index = Math.max(0, Math.min(shown.length - 1, Math.round(feed.scrollTop / feed.clientHeight) + direction));
+  feed.scrollTo({top: index * feed.clientHeight, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+}
+document.querySelector('#previous-video').addEventListener('click', () => moveVideo(-1));
+document.querySelector('#next-video').addEventListener('click', () => moveVideo(1));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') playback.pause();
+  if (event.target.closest('button,a,input,select,textarea,[contenteditable]')) return;
+  if (['ArrowDown','ArrowUp','PageDown','PageUp'].includes(event.key)) {
+    event.preventDefault(); moveVideo(['ArrowDown','PageDown'].includes(event.key) ? 1 : -1);
+  }
+});
 const autoButton = document.querySelector('#autoplay');
 autoButton.addEventListener('click', () => {
   const enabled = autoButton.getAttribute('aria-pressed') !== 'true';
