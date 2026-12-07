@@ -2,6 +2,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import home from '../informational-home.js';
+import {buildVideoFeed,withVideoHome} from './build-video-feed.mjs';
 export async function buildInformationalHome(root=process.cwd()){
  const [data,config,original,sitemap]=await Promise.all(['informational-catalogue.json','site-config.json','index.html','sitemap.xml'].map(async file=>{const s=await readFile(resolve(root,file),'utf8');return file.endsWith('.json')?JSON.parse(s):s;}));
  if(data.mode!=='informational'||!Array.isArray(data.products))throw Error('Catálogo informativo ausente; página anterior preservada.');
@@ -28,6 +29,8 @@ export async function buildInformationalHome(root=process.cwd()){
  next=next.replace('</head>',()=>'<link rel="stylesheet" href="/informational-home.css?v=20261120-refresh"><script defer src="/informational-home.js?v=20261120-refresh"></script><script id="informational-home-schema" type="application/ld+json">'+schema+'</script></head>');
  // Fixed content revision, not a claim that every product was reviewed today.
  const updatedSitemap=sitemap.replace(/<url>\s*<loc>https:\/\/rankingdacompra\.com\.br\/<\/loc>([^]*?)<\/url>/,block=>block.replace(/<lastmod>([^<]+)<\/lastmod>/,(tag,date)=>date.slice(0,10)<'2026-10-27'?'<lastmod>2026-10-27</lastmod>':tag));
+ await buildVideoFeed(root);
+ next=withVideoHome(next);
  if(next!==original)await writeFile(resolve(root,'index.html'),next,'utf8');
  if(updatedSitemap!==sitemap)await writeFile(resolve(root,'sitemap.xml'),updatedSitemap,'utf8');
  return {selected:home.selection(data).length,additional:home.collections(data).reduce((sum,s)=>sum+s.products.length,0),shelves:home.collections(data).length,guides:home.guides(data).length,videos:home.videos(data,config).length};
