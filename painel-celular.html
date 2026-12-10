@@ -58,7 +58,7 @@
 <script src="/promotion-title.js?v=20261005-1"></script>
 <script src="/best-choices-admin.js?v=20261010-audit&editorial=20261028-1"></script>
     <link rel="stylesheet" href="/existing-flash-offer.css?v=20261016-1">
-</head>
+<link rel="stylesheet" href="/video-feed-admin.css?v=20261210-1"><script src="/video-feed-admin.js?v=20261210-1"></script></head>
   <body>
     <header>
       <div><b>📱 Painel móvel</b><span class="header-actions"><a href="#precos-mobile">💰 Preços</a><a href="estudio-videos.html">🎬 Ranki</a><a href="dashboard.html">Painel completo</a></span></div>
@@ -75,7 +75,7 @@
         <div id="appcheck-diagnostico-mobile" class="card" hidden></div>
         <div id="leituras-diagnostico-mobile" class="card"></div>
         <div id="revisao-pausa-mobile" class="card"></div>
-<div id="best-choices-mobile" class="card"></div>
+<div id="video-feed-mobile" class="card"></div><div id="best-choices-mobile" class="card"></div>
         <div class="card">
           <div class="etapa">Publicação expressa</div>
           <h1>Cole seu link de afiliado</h1>
@@ -2960,6 +2960,15 @@
       window.addEventListener("focus", () => { void categoriasMovel.load(); });
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible") void categoriasMovel.load();
+      });
+      window.RDCVideoFeedAdmin.mount($('video-feed-mobile'),async()=>{
+        if(!auth.currentUser)throw Error('Entre no painel administrativo.');
+        const ref=doc(db,'configuracoes','site'),snapshot=await getDoc(ref),uid=auth.currentUser.uid;
+        return {config:snapshot.exists()?snapshot.data():{},saveConfig:(settings,expected)=>runTransaction(db,async transaction=>{
+          if(auth.currentUser?.uid!==uid)throw Error('Sessão encerrada. Entre novamente.');
+          const current=await transaction.get(ref);window.RDCVideoFeedAdmin.assertUnchanged(current.exists()?current.data():{},expected);
+          transaction.set(ref,settings,{merge:true});
+        })};
       });
       window.RDCBestChoicesAdmin.mount($('best-choices-mobile'),async()=>{
         if(!auth.currentUser)throw Error('Entre no painel administrativo.');

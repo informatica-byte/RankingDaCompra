@@ -195,7 +195,7 @@
 .recentes-atalho{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid #90bca4}.recentes-atalho p{margin:6px 0 0;line-height:1.5}.recentes-atalho a,.recente-copiar button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:1px solid #116149;border-radius:8px;background:#116149;color:#fff;text-decoration:none;font:inherit;font-weight:700}.recentes-destaque{scroll-margin-top:20px;margin-bottom:24px;background:#f0f8f3;padding:16px;border:1px solid #b9d9c8;border-radius:12px}.recentes-destaque *{box-sizing:border-box}.recente-data{font-size:.875rem;color:#435a4c;line-height:1.5}.recente-copiar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.recente-copiar button{flex:1 1 150px;cursor:pointer}.recente-copiar button+button{background:#fff;color:#116149}.recente-retorno{font-size:.875rem;line-height:1.5}.recentes-destaque .campanha-card textarea,.recentes-destaque .campanha-card input{font-size:1rem;max-width:100%}.recentes-destaque .btn-rede-campanha{min-height:44px;font-size:.875rem}.recentes-destaque .campanha-card{min-width:0;overflow-wrap:anywhere}.recentes-atalho a:focus-visible,.recentes-destaque :focus-visible{outline:3px solid #1769e0;outline-offset:3px}@media(max-width:700px){.recentes-atalho{align-items:stretch;flex-direction:column}.recentes-destaque{padding:12px}.recentes-destaque .central-ofertas{grid-template-columns:minmax(0,1fr)}.recentes-destaque .campanha-acoes{grid-template-columns:minmax(0,1fr)}.recentes-destaque .campanha-topo h4{font-size:1rem}}
 </style>
 <link rel="stylesheet" href="/dashboard-mobile.css?v=20261119-1">
-</head>
+<link rel="stylesheet" href="/video-feed-admin.css?v=20261210-1"><script src="/video-feed-admin.js?v=20261210-1"></script></head>
 <body>
     <h1 class="sr-only">Painel administrativo do Ranking da Compra</h1>
 
@@ -289,6 +289,7 @@
 
 
         <div class="painel central-divulgacao" id="central-divulgacao">
+<section id="video-feed-dashboard" class="central-bloco"></section>
 <section id="best-choices-dashboard" class="central-bloco"></section>
             <div class="central-cabecalho">
                 <div><span class="central-kicker">DIVULGAÇÃO E INTERESSE DO PÚBLICO</span><h2>🚀 Central de Divulgação e Resultados</h2><p>Cadastros recentes, textos e imagens para compartilhar e indicadores de interesse por produto e rede social. Cliques não são vendas.</p></div>
@@ -3634,7 +3635,7 @@ function inicializarCentralDivulgacao(){if(centralDivulgacaoInicializada)return;
   <script src="/promotion-title.js?v=20261005-1"></script>
   <script defer src="/ambient-music-settings.js?v=20261029-1"></script>
   <script defer src="/ambient-music-admin.js?v=20261029-1"></script>
-  <script defer src="/growth-tools.js?v=20261112-ranki2&review=20261019&metrics=20261021-products&history=20261022-1&reads=20261023-1&music=20261029-1"></script>
+  <script defer src="/growth-tools.js?v=20261112-ranki2&feed=20261210-1&review=20261019&metrics=20261021-products&history=20261022-1&reads=20261023-1&music=20261029-1"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script defer src="/firebase-consumo.js?v=20261023-local-status1"></script>
 <script>
@@ -3645,7 +3646,17 @@ window.RDCBestChoicesAdmin.mount(document.getElementById('best-choices-dashboard
     saveConfig:settings=>{if(!auth.currentUser)throw Error('Sessão encerrada.');return db.collection('configuracoes').doc('site').set(settings,{merge:true});}};
 });
 </script>
-</body>
+<script>
+window.RDCVideoFeedAdmin.mount(document.getElementById('video-feed-dashboard'),async()=>{
+ if(!auth.currentUser)throw Error('Entre no painel administrativo.');
+ const ref=db.collection('configuracoes').doc('site'),snapshot=await ref.get(),uid=auth.currentUser.uid;
+ return {config:snapshot.exists?snapshot.data():{},saveConfig:(settings,expected)=>db.runTransaction(async transaction=>{
+  if(auth.currentUser?.uid!==uid)throw Error('Sessão encerrada. Entre novamente.');
+  const current=await transaction.get(ref);window.RDCVideoFeedAdmin.assertUnchanged(current.exists?current.data():{},expected);
+  transaction.set(ref,settings,{merge:true});
+ })};
+});
+</script></body>
 </html>
 
 <script src="indexacao-dashboard.js?v=20260814-1" defer></script>

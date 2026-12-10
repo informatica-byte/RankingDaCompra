@@ -67,6 +67,7 @@ function render(category = '') {
     start.append(element('span', '', 'Toque se não iniciar')); start.onclick = () => playback.manual(card);
     const details = element('div', 'details');
     const offer = element('a', 'offer', 'Ver oferta'); offer.href = item.affiliate; offer.target = '_blank'; offer.rel = 'sponsored noopener noreferrer'; offer.append(element('span', '', '↗'));
+    offer.addEventListener('click', () => window.RDCRecordFeedOffer?.(item));
     const secondary = element('div', 'secondary');
     const product = element('a', '', 'Detalhes do produto'); product.href = item.productPath; product.target = '_blank'; product.rel = 'noopener noreferrer';
     const youtube = element('a', '', 'Abrir no YouTube ↗'); youtube.href = `https://www.youtube.com/watch?v=${item.videoId}`; youtube.target = '_blank'; youtube.rel = 'noopener noreferrer';
@@ -123,6 +124,10 @@ fetch('./dados.json').then(r => {if (!r.ok) throw Error();return r.json();}).the
     nav.append(button);
   }
   render();
+  fetch('/site-config.json').then(r => r.ok ? r.json() : null).then(config => {
+    const title=typeof config?.youtubeShowcaseTitle==='string' ? config.youtubeShowcaseTitle.trim().slice(0,80) : '';
+    if(title)document.querySelector('h1').textContent=title;
+  }).catch(()=>{});
 }).catch(() => {
   const message = element('div', 'loading');
   message.append(element('p', '', 'Os vídeos estão indisponíveis neste momento. Você pode continuar pelo catálogo.'));

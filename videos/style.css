@@ -35,3 +35,5 @@ footer>a{min-height:44px;display:flex;align-items:center;padding:4px}
  .details{width:300px;padding:12px}.details h2{font-size:17px;-webkit-line-clamp:3;margin:6px 0 8px}.details .disclosure{font-size:9px;margin-top:0}.details .secondary{gap:0}.secondary a{font-size:10px}
  .player{right:300px}.poster{width:calc(100% - 300px)}.shade{right:300px}.close{right:308px;padding:8px;top:8px}.start{left:calc((100% - 300px)/2)}
 }
+
+[data-feed-privacy]{font:10px system-ui;color:#c3d7ca;background:transparent;border:0;min-height:44px;padding:4px;cursor:pointer}.rdc-privacy-settings{display:none!important}

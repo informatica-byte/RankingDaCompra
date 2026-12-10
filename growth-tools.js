@@ -190,7 +190,7 @@
       product_id:product.id,
       product_name:String(product.title || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0,100),
       marketplace:offer.id === 'affiliate-offer-shopee' ? 'shopee' : 'mercado_livre',
-      placement:offer.id === 'mobile-affiliate-offer' ? 'mobile' : 'detail'
+      placement:offer.dataset?.productPlacement === 'feed' ? 'feed' : offer.id === 'mobile-affiliate-offer' ? 'mobile' : 'detail'
     }); } catch {} // Navigation and the existing counter must survive a blocked analytics script.
   }
 
@@ -203,6 +203,12 @@
     if (document.documentElement.dataset.funnelTrackingReady) return;
     document.documentElement.dataset.funnelTrackingReady = "true";
     window.RankingProductMetrics = {
+      async recordOffer(product) {
+        if (!window.RDCPrivacy?.analyticsAllowed() || !/^[A-Za-z0-9_-]{1,100}$/.test(product?.id || '')) return false;
+        const offer = {id:product.marketplace === 'shopee' ? 'affiliate-offer-shopee' : 'affiliate-offer', dataset:{productId:product.id, productTitle:String(product.title || '').slice(0,180), productCategory:String(product.category || '').slice(0,100), productPlacement:'feed'}};
+        recordAffiliateAnalytics(offer);
+        return recordFunnelMetric('clique_oferta',offer,'video_feed');
+      },
       recordShare(channel) {
         const offer = document.getElementById("affiliate-offer");
         if (!offer) return Promise.resolve();
@@ -2368,6 +2374,7 @@
   }
 
   async function init() {
+    if (window.RDCFeedMetricsOnly) {setupFunnelTracking();return;}
     injectStyles();
     const uxStyle = document.createElement("style");
     uxStyle.textContent = ':focus-visible{outline:3px solid #1769e0;outline-offset:3px}.rdc-skip{position:fixed;left:12px;top:-100px;z-index:10000;padding:12px 18px;background:#fff;color:#116149;border:2px solid #116149;border-radius:8px}.rdc-skip:focus{top:12px}.club-floating{padding-right:52px;min-height:44px}.club-floating-close{position:fixed;right:18px;bottom:18px;z-index:851;width:44px;height:44px;border:0;background:transparent;color:#fff;font:28px system-ui;cursor:pointer}.club-floating[hidden],.club-floating-close[hidden],.product-detail-page .club-floating-close{display:none!important}.ranki-help-open .club-floating-close{opacity:0;pointer-events:none}@media(max-width:700px){.club-floating{font-size:.75rem;max-width:144px;min-height:44px;padding:9px 46px 9px 12px}.club-floating-detail{display:none}.club-floating-close{right:12px;bottom:12px}.hero-actions{padding-right:0}.hero-actions .button.secondary{display:inline-flex;min-height:44px}.hero-proof{flex-wrap:wrap;overflow:visible}.ranki-hero{position:absolute;right:0;bottom:0;width:42px;margin:0;opacity:.85}.hero-proof{padding-right:46px}}';
