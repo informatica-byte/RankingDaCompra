@@ -3,7 +3,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import home from '../informational-home.js';
 
-export const videoHomeAsset = '<script defer src="/video-home.js?v=20261207-3"></script>';
+export const videoHomeAsset = '<script defer src="/video-home.js?v=20261210-1"></script>';
 export function withVideoHome(html) {
   return html.replace(/<script defer src="\/video-home\.js[^>]*><\/script>/g, '').replace('</head>', videoHomeAsset + '</head>');
 }

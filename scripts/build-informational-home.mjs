@@ -20,6 +20,7 @@ export async function buildInformationalHome(root=process.cwd()){
  const a=original.indexOf(start),b=original.indexOf(end);if(a<0||b<a)throw Error('Marcadores da vitrine ausentes; página anterior preservada.');
  const block=start+'<main class="wrap static-home" data-info-home-static aria-label="Produtos, comparativos e vídeos em destaque">'+home.markup(data,config)+'</main>'+end;
  let next=original.slice(0,a)+block+original.slice(b+end.length);
+ next=next.replace(/growth-tools\.js\?v=20261112-ranki2(?!&feed=20261210-1)/g,'growth-tools.js?v=20261112-ranki2&feed=20261210-1');
  next=next.replace('✓ Preço com data de conferência','✓ Informações com fontes');
  // The assets remain in the head across ordinary catalogue regenerations.
  next=next.replace(/<link rel="stylesheet" href="\/informational-home\.css[^>]*>/g,'').replace(/<script defer src="\/informational-home\.js[^>]*><\/script>/g,'');

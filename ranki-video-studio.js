@@ -51,6 +51,11 @@ function status(id, text, type = "") {
   element.className = `status on${type ? ` ${type}` : ""}`;
 }
 
+function updateFeedLink(videoUrl) {
+  const link=$('add-video-to-feed');if(!link)return;
+  link.hidden=!videoUrl||!state.product?.id;
+  if(!link.hidden)link.href='/painel-celular.html?'+new URLSearchParams({feedVideo:videoUrl,feedProduct:state.product.id})+'#video-feed-mobile';
+}
 function clearStatus(id) {
   $(id).className = "status";
   $(id).textContent = "";
@@ -134,6 +139,7 @@ function renderProducts() {
 }
 
 async function loadProduct(id) {
+  updateFeedLink('');
   const indexed = state.catalog.find((item) => item.id === id);
   if (!indexed) return;
   status("catalog-status", "Carregando a análise pública deste produto...");
@@ -922,6 +928,7 @@ async function uploadYouTube() {
       saved = false;
       console.warn("Vídeo enviado, mas o endereço não pôde ser salvo no produto.", error);
     }
+    updateFeedLink(saved ? videoUrl : '');
     status("youtube-status", `Vídeo enviado${saved ? " e ligado ao produto" : ""}: ${videoUrl}. ${saved ? "Execute a criação das páginas para incorporá-lo à análise." : "Copie o endereço antes de sair."}`, "ok");
   } catch (error) {
     console.error(error);
