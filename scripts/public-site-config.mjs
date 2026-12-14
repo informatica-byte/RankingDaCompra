@@ -64,7 +64,7 @@ export function publicSiteConfig(previous = {}, config = {}, theme = {}, generat
   if (value.bestChoicesProductIds && (value.bestChoicesProductIds.length>12 || value.bestChoicesProductIds.some(id=>typeof id!=='string'||!/^[A-Za-z0-9_-]+$/.test(id)))) throw new Error('Seleção permanente de produtos inválida.');
   if (value.bestChoicesGuideUrls && (value.bestChoicesGuideUrls.length>6 || value.bestChoicesGuideUrls.some(url=>typeof url!=='string'||!/^melhores-[a-z0-9-]+\.html$/.test(url)||url==='melhores-escolhas.html'))) throw new Error('Seleção permanente de rankings inválida.');
   // Somente vídeo, página pública e link opcional de afiliado por vídeo.
-  if (Array.isArray(value.youtubeShowcaseItems)) value.youtubeShowcaseItems=value.youtubeShowcaseItems.map(item=>({youtubeUrl:String(item.youtubeUrl||item.videoUrl||item.url||''),productUrl:String(item.productUrl||item.produtoUrl||''),...(item.affiliateUrl?{affiliateUrl:String(item.affiliateUrl)}:{})}));
+  if (Array.isArray(value.youtubeShowcaseItems)) value.youtubeShowcaseItems=value.youtubeShowcaseItems.map(item=>({youtubeUrl:String(item.youtubeUrl||item.videoUrl||item.url||''),productUrl:String(item.productUrl||item.produtoUrl||''),...Object.fromEntries(['affiliateUrl','shopeeAffiliateUrl','mercadoLivreAffiliateUrl'].filter(k=>item[k]).map(k=>[k,String(item[k])]))}));
   if (Object.hasOwn(value,'weeklyComparison')) value.weeklyComparison=publicWeeklyComparison(value.weeklyComparison);
   if (Object.hasOwn(value,'ambientMusic')) value.ambientMusic=ambientMusic.normalize(value.ambientMusic,{strict:true});
   return {...value,schemaVersion:2,generatedAt};
