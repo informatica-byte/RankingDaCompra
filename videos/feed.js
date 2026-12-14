@@ -76,7 +76,7 @@ function render(category = '') {
     const product = element('a', '', 'Detalhes do produto'); product.href = item.productPath; product.target = '_blank'; product.rel = 'noopener noreferrer';
     const youtube = element('a', '', 'Abrir no YouTube ↗'); youtube.href = `https://www.youtube.com/watch?v=${item.videoId}`; youtube.target = '_blank'; youtube.rel = 'noopener noreferrer';
     if(item.productPath)secondary.append(product);
-    secondary.append(youtube);
+    const watch=element('a','','Página deste vídeo');watch.href='/videos/assistir/'+item.videoId+'.html';watch.target='_top';secondary.append(watch,youtube);
     details.append(element('span', 'kicker', 'RANKING EM VÍDEO'), element('h2', '', item.title), offer, secondary, element('p', 'disclosure', 'Link de afiliado: podemos receber comissão. Vídeo da época da gravação; confira variante, preço e condições na loja.'));
     card.append(image, element('div', 'shade'), element('span', 'tag', item.category), start, details); feed.append(card);
   }

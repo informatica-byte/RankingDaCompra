@@ -2,6 +2,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import home from '../informational-home.js';
+import {buildVideoPages} from './build-video-pages.mjs';
 import {buildVideoFeed,withVideoHome} from './build-video-feed.mjs';
 export async function buildInformationalHome(root=process.cwd()){
  const [data,config,original,sitemap]=await Promise.all(['informational-catalogue.json','site-config.json','index.html','sitemap.xml'].map(async file=>{const s=await readFile(resolve(root,file),'utf8');return file.endsWith('.json')?JSON.parse(s):s;}));
@@ -34,6 +35,7 @@ export async function buildInformationalHome(root=process.cwd()){
  next=withVideoHome(next);
  if(next!==original)await writeFile(resolve(root,'index.html'),next,'utf8');
  if(updatedSitemap!==sitemap)await writeFile(resolve(root,'sitemap.xml'),updatedSitemap,'utf8');
+ await buildVideoPages(root);
  return {selected:home.selection(data).length,additional:home.collections(data).reduce((sum,s)=>sum+s.products.length,0),shelves:home.collections(data).length,guides:home.guides(data).length,videos:home.videos(data,config).length};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)console.log(await buildInformationalHome());
