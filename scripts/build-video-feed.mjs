@@ -15,13 +15,25 @@ export async function buildVideoFeed(root = process.cwd()) {
   const [data, config] = await Promise.all(['informational-catalogue.json', 'site-config.json'].map(async file => JSON.parse(await readFile(resolve(root,file),'utf8'))));
   const products = new Map(data.products.map(p => [new URL(p.url, 'https://rankingdacompra.com.br').pathname, p]));
   const items = [];
-  for (const clip of home.videos(data, config)) {
+  const linked=new Map(home.videos(data,config).map(clip=>[clip.id,clip]));
+  const seen=new Set();
+  for (const selected of (config.youtubeShowcaseEnabled===true?config.youtubeShowcaseItems||[]:[]).slice(0,20)) {
+    const videoId=home.videoId(selected.youtubeUrl);
+    if(!videoId||seen.has(videoId))continue;
+    seen.add(videoId);
+    if(!selected.productUrl){
+      if(!safeOffer(selected.affiliateUrl))continue;
+      const store=/(^|\.)(shopee\.com\.br|shope\.ee)$/.test(new URL(selected.affiliateUrl).hostname)?'Shopee':'Mercado Livre';
+      items.push({id:'video_'+videoId,videoId,title:'Confira o produto na '+store,category:store,categoryId:store==='Shopee'?'shopee':'mercado_livre',image:'/og-ranking-da-compra.png',affiliate:selected.affiliateUrl});
+      continue;
+    }
+    const clip=linked.get(videoId);
+    if(!clip)continue;
     const product = products.get(clip.path);
     if (!product) continue;
     const html = await readFile(resolve(root, '.' + clip.path), 'utf8');
     if (/rdc-paused-product|rdc-retired-product|http-equiv=["']refresh/i.test(html)) continue;
     const anchor = [...html.matchAll(/<a\b[^>]*>/g)].map(m => m[0]).find(a => /\bid="affiliate-offer"/.test(a));
-    const selected = (config.youtubeShowcaseItems||[]).find(item=>home.videoId(item.youtubeUrl)===clip.id);
     const affiliate = selected?.affiliateUrl || decode(anchor?.match(/\bhref="([^"]+)"/)?.[1] || '');
     if (!safeOffer(affiliate)) continue;
     const image = new URL(product.image, 'https://rankingdacompra.com.br');

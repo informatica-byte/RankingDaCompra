@@ -16,10 +16,11 @@
     const seen=new Set();
     const items=rows.map(row=>{
       const youtubeUrl=String(row.youtubeUrl||'').trim(),productUrl=String(row.productUrl||'').trim();
-      if(!videoId(youtubeUrl)||!productPath(productUrl))throw Error('Confira o link do YouTube e a página exata do produto em cada linha.');
+      if(!videoId(youtubeUrl)||(productUrl&&!productPath(productUrl)))throw Error('Confira o link do YouTube e a página exata do produto em cada linha.');
       if(seen.has(videoId(youtubeUrl)))throw Error('O mesmo vídeo não pode aparecer duas vezes.');seen.add(videoId(youtubeUrl));
-      if(!available.has(productPath(productUrl))&&!preserved.has(JSON.stringify([youtubeUrl,productUrl])))throw Error('Um novo vídeo precisa apontar para um produto do catálogo publicado.');
+      if(productUrl&&!available.has(productPath(productUrl))&&!preserved.has(JSON.stringify([youtubeUrl,productUrl])))throw Error('Um novo vídeo precisa apontar para um produto do catálogo publicado.');
       const affiliateUrl=String(row.affiliateUrl||'').trim();
+      if(!productUrl&&!affiliateUrl)throw Error('Cole o link de afiliado da Shopee ou do Mercado Livre. Não é necessário cadastrar um produto.');
       if(affiliateUrl&&!affiliateStore(affiliateUrl))throw Error('Use um link HTTPS de afiliado da Shopee ou do Mercado Livre.');
       return {youtubeUrl,productUrl,...(affiliateUrl?{affiliateUrl}:{})};
     });
@@ -34,12 +35,12 @@
     const addRow=item=>{
       const row=el('div');row.className='video-feed-row';
       const videoLabel=el('label','Link do vídeo no YouTube'),video=el('input');video.type='url';video.dataset.videoUrl='';video.value=item?.youtubeUrl||'';videoLabel.append(video);
-      const productLabel=el('label','Página correspondente no Ranking da Compra'),product=el('input');product.type='url';product.dataset.videoProduct='';product.value=item?.productUrl||'';productLabel.append(product);
-      const affiliateLabel=el('label','Link de afiliado deste vídeo (opcional)'),affiliate=el('input');affiliate.type='url';affiliate.dataset.videoAffiliate='';affiliate.value=item?.affiliateUrl||'';affiliate.placeholder='Link da Shopee ou do Mercado Livre';affiliateLabel.append(affiliate);
-      const help=el('p','Deixe vazio para usar o link da página do produto. Confira se o link corresponde ao produto e à variante do vídeo. O cadastro do produto será preservado.');
+      const productLabel=el('label','Página no Ranking da Compra (opcional, para vínculos existentes)'),product=el('input');product.type='url';product.dataset.videoProduct='';product.value=item?.productUrl||'';productLabel.append(product);
+      const affiliateLabel=el('label','Link de afiliado da Shopee ou Mercado Livre'),affiliate=el('input');affiliate.type='url';affiliate.dataset.videoAffiliate='';affiliate.value=item?.affiliateUrl||'';affiliate.placeholder='Link da Shopee ou do Mercado Livre';affiliateLabel.append(affiliate);
+      const help=el('p','Para um vídeo novo, basta o YouTube e o afiliado. Não precisa cadastrar o produto. Em vínculos antigos, afiliado vazio mantém o link da página.');
       const actions=el('div');actions.className='video-feed-row-actions';
       for(const [label,action] of [['↑ Subir',()=>{if(row.previousElementSibling)row.parentNode.insertBefore(row,row.previousElementSibling);}],['↓ Descer',()=>{if(row.nextElementSibling)row.parentNode.insertBefore(row.nextElementSibling,row);}],['Retirar da seleção',()=>row.remove()]]){const b=el('button',label);b.type='button';b.onclick=()=>{if(!pending)action();};actions.append(b);}
-      row.append(videoLabel,productLabel,affiliateLabel,help,actions);
+      const legacy=el('details'),summary=el('summary','Vincular a um produto do Ranking (opcional)');legacy.append(summary,productLabel);if(item?.productUrl)legacy.open=true;row.append(videoLabel,affiliateLabel,legacy,help,actions);
       if(item?.productUrl&&!catalogue.some(p=>productPath(p.url)===productPath(item.productUrl)))row.append(el('p','Fora do catálogo ativo: vínculo preservado, mas o feed não o exibe.'));
       form.querySelector('[data-video-rows]').append(row);
     };
@@ -48,7 +49,7 @@
       try{
         const live=await adapter();
         const json=async file=>{const r=await fetch(file,{cache:'no-store'});if(!r.ok)throw Error('Arquivo público indisponível: '+file);return r.json();};
-        const [published,data]=await Promise.all([json('/site-config.json'),json('/informational-catalogue.json')]);
+        const [published,data]=await Promise.all([json('/site-config.json'),json('/informational-catalogue.json').catch(()=>({products:[]}))]);
         if(typeof live.saveConfig!=='function'||!Array.isArray(data.products))throw Error('Seleção indisponível.');
         original=live.config||{};const config={...published,...original};catalogue=data.products;saveConfig=live.saveConfig;
         form.innerHTML='<label>Título da seleção<input type="text" maxlength="80" data-video-title></label><label class="video-feed-check"><input type="checkbox" data-video-enabled> Exibir seleção no feed</label><div data-video-rows></div><button type="button" data-video-add>Adicionar linha</button><div data-video-candidate hidden></div><div class="video-feed-actions"><button type="button" data-video-save>Salvar seleção do feed</button><a href="https://github.com/informatica-byte/RankingDaCompra/actions/workflows/update-sitemap.yml" target="_blank" rel="noopener noreferrer">Publicar páginas e feed</a><a href="/videos/" target="_blank" rel="noopener noreferrer">Ver feed publicado</a><a href="/estudio-videos.html">Abrir estúdio</a></div><p>Depois de salvar, abra Publicar páginas e feed e execute o fluxo na main. Este atalho não salva rascunhos nem inicia uma publicação sozinho.</p>';
