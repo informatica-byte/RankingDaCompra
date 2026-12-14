@@ -13,7 +13,7 @@ test('feed conserva os vínculos exatos de vídeo, produto e afiliado publicados
   for (const item of items) {
     if(!item.productPath){
       assert.ok(item.id.startsWith('video_'));assert.ok(safeOffer(item.affiliate));
-      assert.ok(config.youtubeShowcaseItems.some(v=>v.youtubeUrl.includes(item.videoId)&&v.affiliateUrl===item.affiliate));
+      assert.ok(config.youtubeShowcaseItems.some(v=>v.youtubeUrl.includes(item.videoId)&&[v.affiliateUrl,v.shopeeAffiliateUrl,v.mercadoLivreAffiliateUrl].includes(item.affiliate)));
       continue;
     }
     const product = data.products.find(p => p.id === item.id);
@@ -72,12 +72,14 @@ test('feed gera vídeos diretos sem produtos e mantém ordem, desativação e li
  const root=await mkdtemp(join(tmpdir(),'rdc-direct-'));
  try{
   await writeFile(join(root,'informational-catalogue.json'),JSON.stringify({products:[]}));
-  const rows=[{youtubeUrl:'https://youtu.be/nzOv8It_lLE',affiliateUrl:'https://s.shopee.com.br/exato?x=1&y=2'},{youtubeUrl:'https://youtu.be/QXMnKMMT-jo',affiliateUrl:'https://meli.la/exato'}];
+  const rows=[{youtubeUrl:'https://youtu.be/nzOv8It_lLE',affiliateUrl:'https://s.shopee.com.br/exato?x=1&y=2',mercadoLivreAffiliateUrl:'https://meli.la/segundo'},{youtubeUrl:'https://youtu.be/QXMnKMMT-jo',affiliateUrl:'https://meli.la/exato'}];
   const config=publicSiteConfig({}, {youtubeShowcaseEnabled:true,youtubeShowcaseItems:rows});
   await writeFile(join(root,'site-config.json'),JSON.stringify(config));
   assert.deepEqual(await buildVideoFeed(root),{videos:2});
   const data=JSON.parse(await readFile(join(root,'videos/dados.json'),'utf8'));
-  assert.deepEqual(data.map(v=>v.affiliate),rows.map(r=>r.affiliateUrl));
+  assert.equal(data[0].offers.length,2);
+  assert.deepEqual(data[0].offers.map(o=>o.url),['https://meli.la/segundo',rows[0].affiliateUrl]);
+  assert.equal(data[1].affiliate,rows[1].affiliateUrl);
   assert.ok(data.every(v=>!v.productPath&&v.id.startsWith('video_')));
   await writeFile(join(root,'site-config.json'),JSON.stringify({...config,youtubeShowcaseEnabled:false}));
   assert.deepEqual(await buildVideoFeed(root),{videos:0});

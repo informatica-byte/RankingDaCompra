@@ -66,8 +66,12 @@ function render(category = '') {
     const start = element('button', 'start', '▶'); start.setAttribute('aria-label', `Assistir: ${item.title}`);
     start.append(element('span', '', 'Toque se não iniciar')); start.onclick = () => playback.manual(card);
     const details = element('div', 'details');
-    const offer = element('a', 'offer', /(^|\.)(shopee\.com\.br|shope\.ee)$/.test(new URL(item.affiliate).hostname) ? 'Comprar na Shopee' : 'Comprar no Mercado Livre'); offer.href = item.affiliate; offer.target = '_blank'; offer.rel = 'sponsored noopener noreferrer'; offer.append(element('span', '', '↗'));
-    offer.addEventListener('click', () => window.RDCRecordFeedOffer?.(item));
+    const offer=element('div','offers');
+    for(const link of (item.offers?.length?item.offers:[{url:item.affiliate}])){
+      const button=element('a','offer',/(^|\.)(shopee\.com\.br|shope\.ee)$/.test(new URL(link.url).hostname)?'Comprar na Shopee':'Comprar no Mercado Livre');
+      button.href=link.url;button.target='_blank';button.rel='sponsored noopener noreferrer';button.append(element('span','','↗'));
+      button.addEventListener('click',()=>window.RDCRecordFeedOffer?.({...item,affiliate:link.url}));offer.append(button);
+    }
     const secondary = element('div', 'secondary');
     const product = element('a', '', 'Detalhes do produto'); product.href = item.productPath; product.target = '_blank'; product.rel = 'noopener noreferrer';
     const youtube = element('a', '', 'Abrir no YouTube ↗'); youtube.href = `https://www.youtube.com/watch?v=${item.videoId}`; youtube.target = '_blank'; youtube.rel = 'noopener noreferrer';

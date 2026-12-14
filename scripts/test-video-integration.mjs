@@ -71,3 +71,12 @@ test('vídeo direto aceita só YouTube e afiliado, sem catálogo nem produto',()
   assert.throws(()=>admin.settings([{youtubeUrl:row.youtubeUrl}],true,'',[],{}),/afiliado/);
   assert.throws(()=>admin.settings([{...row,affiliateUrl:'https://evil.test/a'}],true,'',[],{}),/HTTPS/);
 });
+
+test('duas lojas no mesmo vídeo preservam URLs e rejeitam campo de loja trocado',()=>{
+ const row={youtubeUrl:'https://youtu.be/nzOv8It_lLE',shopeeAffiliateUrl:'https://s.shopee.com.br/exato?a=1&b=2',mercadoLivreAffiliateUrl:'https://meli.la/outro'};
+ const saved=admin.settings([row],true,'',[],{}).youtubeShowcaseItems[0];
+ assert.deepEqual(admin.affiliateLinks(saved),[{store:'Shopee',url:row.shopeeAffiliateUrl},{store:'Mercado Livre',url:row.mercadoLivreAffiliateUrl}]);
+ assert.throws(()=>admin.settings([{...row,shopeeAffiliateUrl:row.mercadoLivreAffiliateUrl}],true,'',[],{}),/loja/);
+ assert.equal(admin.affiliateLinks({...row,affiliateUrl:row.shopeeAffiliateUrl}).length,2);
+ for(const affiliate of [row.shopeeAffiliateUrl,row.mercadoLivreAffiliateUrl])assert.ok(analytics.offerData({id:'video_nzOv8It_lLE',affiliate}));
+});
