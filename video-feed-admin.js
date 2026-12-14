@@ -39,11 +39,11 @@
   function mount(host,adapter){
     if(!host||host.dataset.videoFeedMounted)return;host.dataset.videoFeedMounted='true';host.classList.add('video-feed-admin');
     const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
-    host.innerHTML='<details><summary>🎬 Feed de vídeos — seleção e publicação</summary><p>Edite a mesma seleção no computador ou celular. Retirar um vídeo daqui não exclui o produto, o vídeo do YouTube ou seu link de afiliado.</p><button type="button" data-video-load>Carregar seleção de vídeos</button><div data-video-form hidden></div><p role="status" aria-live="polite" data-video-status></p></details>';
+    host.innerHTML='<details><summary>🎬 Publicar vídeos</summary><p>Cole o YouTube e o afiliado de uma ou das duas lojas. Não precisa cadastrar produto.</p><button type="button" data-video-load>Carregar seleção de vídeos</button><div data-video-form hidden></div><p role="status" aria-live="polite" data-video-status></p></details>';
     const form=host.querySelector('[data-video-form]'),status=host.querySelector('[data-video-status]'),load=host.querySelector('[data-video-load]');
     let original={},catalogue=[],saveConfig,pending=false;
     const addRow=item=>{
-      const row=el('div');row.className='video-feed-row';
+      const row=el('details');row.className='video-feed-row';row.open=!item;const rowTitle=el('summary',item?'Vídeo • '+videoId(item.youtubeUrl):'Novo vídeo — cole os links');const body=el('div');body.className='video-feed-row-body';row.append(rowTitle,body);
       const videoLabel=el('label','Link do vídeo no YouTube'),video=el('input');video.type='url';video.dataset.videoUrl='';video.value=item?.youtubeUrl||'';videoLabel.append(video);
       const productLabel=el('label','Página no Ranking da Compra (opcional, para vínculos existentes)'),product=el('input');product.type='url';product.dataset.videoProduct='';product.value=item?.productUrl||'';productLabel.append(product);
       const affiliateLabel=el('label','Link de afiliado da Shopee ou Mercado Livre'),affiliate=el('input');affiliate.type='url';affiliate.dataset.videoAffiliate='';affiliate.value=item?.affiliateUrl||'';affiliate.placeholder='Link da Shopee ou do Mercado Livre';affiliateLabel.append(affiliate);
@@ -55,9 +55,10 @@
       const help=el('p','Preencha uma loja ou as duas. Confira se os links correspondem ao mesmo produto e variante do vídeo. Não é necessário cadastrar produto.');
       const actions=el('div');actions.className='video-feed-row-actions';
       for(const [label,action] of [['↑ Subir',()=>{if(row.previousElementSibling)row.parentNode.insertBefore(row,row.previousElementSibling);}],['↓ Descer',()=>{if(row.nextElementSibling)row.parentNode.insertBefore(row.nextElementSibling,row);}],['Retirar da seleção',()=>row.remove()]]){const b=el('button',label);b.type='button';b.onclick=()=>{if(!pending)action();};actions.append(b);}
-      const legacy=el('details'),summary=el('summary','Vincular a um produto do Ranking (opcional)');legacy.append(summary,productLabel);if(item?.productUrl)legacy.open=true;row.append(videoLabel,...storeLabels,affiliateLabel,legacy,help,actions);
-      if(item?.productUrl&&!catalogue.some(p=>productPath(p.url)===productPath(item.productUrl)))row.append(el('p','Fora do catálogo ativo: vínculo preservado, mas o feed não o exibe.'));
-      form.querySelector('[data-video-rows]').append(row);
+      const legacy=el('details'),summary=el('summary','Vincular a um produto do Ranking (opcional)');legacy.append(summary,productLabel);body.append(videoLabel,...storeLabels,affiliateLabel,legacy,help,actions);
+      if(item?.productUrl&&!catalogue.some(p=>productPath(p.url)===productPath(item.productUrl)))body.append(el('p','Fora do catálogo ativo: vínculo preservado, mas o feed não o exibe.'));
+      if(item)form.querySelector('[data-video-rows]').append(row);else{form.querySelector('[data-video-rows]').prepend(row);video.focus();}
+      video.addEventListener('input',()=>{rowTitle.textContent=videoId(video.value)?'Vídeo • '+videoId(video.value):'Novo vídeo — cole os links';});
     };
     load.onclick=async()=>{
       if(pending)return;pending=true;load.disabled=true;status.textContent='Carregando seleção e catálogo público…';
@@ -67,10 +68,10 @@
         const [published,data]=await Promise.all([json('/site-config.json'),json('/informational-catalogue.json').catch(()=>({products:[]}))]);
         if(typeof live.saveConfig!=='function'||!Array.isArray(data.products))throw Error('Seleção indisponível.');
         original=live.config||{};const config={...published,...original};catalogue=data.products;saveConfig=live.saveConfig;
-        form.innerHTML='<label>Título da seleção<input type="text" maxlength="80" data-video-title></label><label class="video-feed-check"><input type="checkbox" data-video-enabled> Exibir seleção no feed</label><div data-video-rows></div><button type="button" data-video-add>Adicionar linha</button><div data-video-candidate hidden></div><div class="video-feed-actions"><button type="button" data-video-save>Salvar seleção do feed</button><a href="https://github.com/informatica-byte/RankingDaCompra/actions/workflows/update-sitemap.yml" target="_blank" rel="noopener noreferrer">Publicar páginas e feed</a><a href="/videos/" target="_blank" rel="noopener noreferrer">Ver feed publicado</a><a href="/estudio-videos.html">Abrir estúdio</a></div><p>Depois de salvar, abra Publicar páginas e feed e execute o fluxo na main. Este atalho não salva rascunhos nem inicia uma publicação sozinho.</p>';
+        form.innerHTML='<div class="video-feed-quick"><button type="button" data-video-add>＋ Adicionar vídeo</button><a href="/videos/" target="_blank" rel="noopener noreferrer">Ver vídeos no site ↗</a></div><details class="video-feed-options"><summary>Opções da seleção</summary><label>Título da seleção<input type="text" maxlength="80" data-video-title></label><label class="video-feed-check"><input type="checkbox" data-video-enabled> Exibir seleção no feed</label><a href="/estudio-videos.html">Abrir estúdio</a></details><div data-video-candidate hidden></div><div data-video-rows></div><div class="video-feed-publish"><div class="video-feed-actions"><button type="button" data-video-save>1. Salvar vídeos</button><a data-video-publish href="https://github.com/informatica-byte/RankingDaCompra/actions/workflows/update-sitemap.yml" target="_blank" rel="noopener noreferrer">2. Publicar no site ↗</a></div><p data-video-help>Salve primeiro. Depois, abra Publicar no site e, no GitHub, escolha main e toque em Run workflow (Executar fluxo). Aguarde a conclusão para os vídeos aparecerem.</p></div>';
         form.querySelector('[data-video-title]').value=config.youtubeShowcaseTitle||'';form.querySelector('[data-video-enabled]').checked=config.youtubeShowcaseEnabled===true;
         (config.youtubeShowcaseItems||[]).forEach(addRow);
-        form.querySelector('[data-video-add]').onclick=()=>{if(!pending&&form.querySelectorAll('.video-feed-row').length<20)addRow();};
+        form.querySelector('[data-video-add]').onclick=()=>{if(pending)return;if(form.querySelectorAll('.video-feed-row').length>=20){status.textContent='Você já tem 20 vídeos. Retire um antes de adicionar outro.';return;}addRow();};
         const query=new URLSearchParams(location.search),candidateId=query.get('feedProduct'),candidateUrl=query.get('feedVideo'),candidate=catalogue.find(p=>p.id===candidateId);
         if(candidate&&videoId(candidateUrl)){
           const box=form.querySelector('[data-video-candidate]');box.hidden=false;box.append(el('p','Vídeo vindo do estúdio: '+candidate.title));
@@ -84,14 +85,15 @@
             const next=settings(rows,form.querySelector('[data-video-enabled]').checked,form.querySelector('[data-video-title]').value,catalogue,config);
             pending=true;form.querySelectorAll('button,input').forEach(e=>e.disabled=true);status.textContent='Salvando somente a seleção de vídeos…';
             await saveConfig(next,original);original={...original,...next};Object.assign(config,next);
-            status.textContent='Seleção salva. Agora use Publicar páginas e feed. Produtos e links de afiliado não foram alterados.';
+            status.textContent='Vídeos salvos! Falta publicar: toque em 2. Publicar no site e execute o fluxo no GitHub.';
           }catch(error){status.textContent=error.message||'Não foi possível salvar; seleção anterior preservada.';}
           finally{pending=false;form.querySelectorAll('button,input').forEach(e=>e.disabled=false);button.disabled=false;}
         };
-        form.hidden=false;load.textContent='Recarregar seleção';status.textContent='Seleção carregada. Vínculos antigos fora do catálogo foram preservados; nenhuma gravação foi feita.';
+        form.hidden=false;load.textContent='Atualizar lista';status.textContent='Pronto. Toque em ＋ Adicionar vídeo ou abra um vídeo abaixo para editar.';
       }catch(error){status.textContent=error.message||'Entre novamente no painel.';}
       finally{pending=false;load.disabled=false;}
     };
+    host.querySelector('details').addEventListener('toggle',event=>{if(event.target===host.querySelector('details')&&event.target.open&&!form.childElementCount&&!pending)load.click();});
     if(host.id==='video-feed-dashboard'){
       const hide=()=>{const legacy=document.querySelector('#growth-youtube-title')?.closest('.showcase-admin');if(legacy){legacy.hidden=true;legacy.style.display='none';return true;}return false;};
       if(!hide()){const observer=new MutationObserver(()=>{if(hide())observer.disconnect();});observer.observe(document.body,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),120000);}
