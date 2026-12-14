@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/LIBqOHtZOJM?feature=shared",
     "https://youtube.com/shorts/Kvn1Q34Y--M?is=kBCe52GNCNMi5tE5",
     "https://youtube.com/shorts/ADZCEGo7PYw",
     "https://youtube.com/shorts/yVz2b0yAx3o?feature=share",
@@ -26,6 +27,11 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/LIBqOHtZOJM?feature=shared",
+      "productUrl": "",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/1Li70IstPD"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/Kvn1Q34Y--M?is=kBCe52GNCNMi5tE5",
       "productUrl": "",
@@ -170,5 +176,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T21:02:04.713Z"
+  "generatedAt": "2026-12-14T22:42:16.363Z"
 }
