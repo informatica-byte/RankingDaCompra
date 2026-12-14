@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,writeFile,mkdir,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {buildVideoPages} from './build-video-pages.mjs';
+test('página de vídeo tem schema factual, sitemap idempotente e dois afiliados exatos',async()=>{
+ const root=await mkdtemp(join(tmpdir(),'rdc-video-seo-'));
+ try{
+  await mkdir(join(root,'videos'));
+  const item={videoId:'nzOv8It_lLE',title:'Vídeo <exemplo>',affiliate:'https://meli.la/exato?a=1&b=2',offers:[{url:'https://meli.la/exato?a=1&b=2'},{url:'https://s.shopee.com.br/exato'}]};
+  await writeFile(join(root,'videos/dados.json'),JSON.stringify([item]));
+  await writeFile(join(root,'videos/metadata.json'),JSON.stringify({[item.videoId]:{uploadDate:'2026-09-19T07:02:39-07:00'}}));
+  await writeFile(join(root,'sitemap.xml'),'<urlset><url><loc>https://rankingdacompra.com.br/</loc></url></urlset>');
+  assert.deepEqual(await buildVideoPages(root),{pages:1,dated:1});
+  const html=await readFile(join(root,'videos/assistir/'+item.videoId+'.html'),'utf8');
+  assert.match(html,/<h1>Vídeo &lt;exemplo&gt; — vídeo<\/h1>/);assert.match(html,/index,follow/);assert.match(html,/rel="canonical"/);
+  const schema=JSON.parse(html.match(/application\/ld\+json">([^]*?)<\/script>/)[1]);
+  assert.equal(schema['@graph'][1].uploadDate,'2026-09-19T07:02:39-07:00');
+  assert.match(html,/https:\/\/meli.la\/exato\?a=1&amp;b=2/);assert.ok(html.includes(item.offers[1].url));assert.doesNotMatch(html,/Consultar informações do produto/);
+  const first=await readFile(join(root,'sitemap.xml'),'utf8');await buildVideoPages(root);assert.equal(await readFile(join(root,'sitemap.xml'),'utf8'),first);
+  await writeFile(join(root,'videos/metadata.json'),'{}');await buildVideoPages(root);const noDate=await readFile(join(root,'videos/assistir/'+item.videoId+'.html'),'utf8');assert.doesNotMatch(noDate,/uploadDate/);
+ }finally{await rm(root,{recursive:true,force:true});}
+});
