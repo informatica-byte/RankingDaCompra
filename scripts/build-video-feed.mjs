@@ -9,7 +9,7 @@ export function withVideoHome(html) {
 }
 const decode = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 export function safeOffer(value) {
-  try {const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password && !u.port && /(^|\.)(meli\.la|mercadolivre\.com\.br|mercadolibre\.com|shopee\.com\.br)$/.test(u.hostname);} catch {return false;}
+  try {const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password && !u.port && /(^|\.)(meli\.la|mercadolivre\.com\.br|mercadolibre\.com|shopee\.com\.br|shope\.ee)$/.test(u.hostname);} catch {return false;}
 }
 export async function buildVideoFeed(root = process.cwd()) {
   const [data, config] = await Promise.all(['informational-catalogue.json', 'site-config.json'].map(async file => JSON.parse(await readFile(resolve(root,file),'utf8'))));
@@ -21,7 +21,8 @@ export async function buildVideoFeed(root = process.cwd()) {
     const html = await readFile(resolve(root, '.' + clip.path), 'utf8');
     if (/rdc-paused-product|rdc-retired-product|http-equiv=["']refresh/i.test(html)) continue;
     const anchor = [...html.matchAll(/<a\b[^>]*>/g)].map(m => m[0]).find(a => /\bid="affiliate-offer"/.test(a));
-    const affiliate = decode(anchor?.match(/\bhref="([^"]+)"/)?.[1] || '');
+    const selected = (config.youtubeShowcaseItems||[]).find(item=>home.videoId(item.youtubeUrl)===clip.id);
+    const affiliate = selected?.affiliateUrl || decode(anchor?.match(/\bhref="([^"]+)"/)?.[1] || '');
     if (!safeOffer(affiliate)) continue;
     const image = new URL(product.image, 'https://rankingdacompra.com.br');
     if (image.origin !== 'https://rankingdacompra.com.br' || !image.pathname.startsWith('/produto/imagens/')) continue;

@@ -63,8 +63,8 @@ export function publicSiteConfig(previous = {}, config = {}, theme = {}, generat
   if (value.youtubeShowcaseLinks?.some(link=>typeof link !== 'string')) throw new Error('Link de vídeo inválido na configuração pública.');
   if (value.bestChoicesProductIds && (value.bestChoicesProductIds.length>12 || value.bestChoicesProductIds.some(id=>typeof id!=='string'||!/^[A-Za-z0-9_-]+$/.test(id)))) throw new Error('Seleção permanente de produtos inválida.');
   if (value.bestChoicesGuideUrls && (value.bestChoicesGuideUrls.length>6 || value.bestChoicesGuideUrls.some(url=>typeof url!=='string'||!/^melhores-[a-z0-9-]+\.html$/.test(url)||url==='melhores-escolhas.html'))) throw new Error('Seleção permanente de rankings inválida.');
-  // Pares contêm apenas o link do vídeo e a página pública do produto.
-  if (Array.isArray(value.youtubeShowcaseItems)) value.youtubeShowcaseItems=value.youtubeShowcaseItems.map(item=>({youtubeUrl:String(item.youtubeUrl||item.videoUrl||item.url||''),productUrl:String(item.productUrl||item.produtoUrl||'')}));
+  // Somente vídeo, página pública e link opcional de afiliado por vídeo.
+  if (Array.isArray(value.youtubeShowcaseItems)) value.youtubeShowcaseItems=value.youtubeShowcaseItems.map(item=>({youtubeUrl:String(item.youtubeUrl||item.videoUrl||item.url||''),productUrl:String(item.productUrl||item.produtoUrl||''),...(item.affiliateUrl?{affiliateUrl:String(item.affiliateUrl)}:{})}));
   if (Object.hasOwn(value,'weeklyComparison')) value.weeklyComparison=publicWeeklyComparison(value.weeklyComparison);
   if (Object.hasOwn(value,'ambientMusic')) value.ambientMusic=ambientMusic.normalize(value.ambientMusic,{strict:true});
   return {...value,schemaVersion:2,generatedAt};

@@ -54,3 +54,13 @@ test('ambos os painéis usam transação, mesmo editor e nenhuma ativação auto
   assert.ok(workflow.indexOf('node scripts/informational-site.mjs')<workflow.indexOf('node scripts/build-informational-home.mjs'));
   assert.match(workflow,/git add -A[^\n]+videos\/dados\.json/);
 });
+
+test('afiliado por vídeo aceita Shopee e Mercado Livre sem alterar vínculo ou cadastro',()=>{
+  for(const affiliateUrl of ['https://shope.ee/exato?x=1','https://s.shopee.com.br/exato','https://meli.la/exato']){
+    const row={...current.youtubeShowcaseItems[0],affiliateUrl};
+    assert.deepEqual(admin.settings([row],true,'',catalogue,current).youtubeShowcaseItems,[row]);
+    assert.equal(analytics.offerData({id:'produto1',affiliate:affiliateUrl}).marketplace,affiliateUrl.includes('meli.la')?'mercado_livre':'shopee');
+  }
+  for(const affiliateUrl of ['https://shopee.com.br.evil.test/a','https://user@meli.la/a','http://meli.la/a','javascript:alert(1)'])
+    assert.throws(()=>admin.settings([{...current.youtubeShowcaseItems[0],affiliateUrl}],true,'',catalogue,current),/HTTPS/);
+});

@@ -16,7 +16,8 @@ test('feed conserva os vínculos exatos de vídeo, produto e afiliado publicados
     assert.equal(item.title,product.title);
     assert.ok(config.youtubeShowcaseItems.some(v => v.youtubeUrl.includes(item.videoId) && new URL(v.productUrl,'https://rankingdacompra.com.br').pathname === item.productPath));
     const html = await readFile('.' + item.productPath,'utf8');
-    assert.ok(html.includes(item.affiliate) || html.includes(item.affiliate.replaceAll('&','&amp;')));
+    const selected=config.youtubeShowcaseItems.find(v=>v.youtubeUrl.includes(item.videoId));
+    assert.ok(selected.affiliateUrl===item.affiliate || html.includes(item.affiliate) || html.includes(item.affiliate.replaceAll('&','&amp;')));
     assert.ok(safeOffer(item.affiliate));
     await readFile('.' + item.image.split('?')[0]);
   }
@@ -39,4 +40,24 @@ test('geração exclui vídeo órfão e mantém catálogo sem vídeos como estad
     assert.deepEqual(await buildVideoFeed(root),{videos:0});
     assert.deepEqual(JSON.parse(await readFile(join(root,'videos/dados.json'),'utf8')),[]);
   } finally {await rm(root,{recursive:true,force:true});}
+});
+
+test('publicação conserva afiliado específico do vídeo e fallback sem modificar produto',async()=>{
+  const {publicSiteConfig}=await import('./public-site-config.mjs');
+  const root=await mkdtemp(join(tmpdir(),'rdc-affiliate-'));
+  try{
+    await mkdir(join(root,'produto'));
+    const product={id:'p1',url:'https://rankingdacompra.com.br/produto/p1.html',title:'Produto',image:'/produto/imagens/p1.jpg',category:'Casa',categoryId:'casa'};
+    const page='<a id="affiliate-offer" href="https://meli.la/original">Comprar</a>';
+    await writeFile(join(root,'produto/p1.html'),page);
+    await writeFile(join(root,'informational-catalogue.json'),JSON.stringify({products:[product]}));
+    for(const affiliateUrl of ['https://s.shopee.com.br/Exato?x=1&y=2','https://meli.la/outro','']){
+      const config=publicSiteConfig({}, {youtubeShowcaseEnabled:true,youtubeShowcaseItems:[{youtubeUrl:'https://youtu.be/nzOv8It_lLE',productUrl:product.url,...(affiliateUrl?{affiliateUrl}:{})}]});
+      await writeFile(join(root,'site-config.json'),JSON.stringify(config));
+      await buildVideoFeed(root);
+      const [item]=JSON.parse(await readFile(join(root,'videos/dados.json'),'utf8'));
+      assert.equal(item.affiliate,affiliateUrl||'https://meli.la/original');
+      assert.equal(await readFile(join(root,'produto/p1.html'),'utf8'),page);
+    }
+  }finally{await rm(root,{recursive:true,force:true});}
 });

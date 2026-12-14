@@ -66,7 +66,7 @@ function render(category = '') {
     const start = element('button', 'start', '▶'); start.setAttribute('aria-label', `Assistir: ${item.title}`);
     start.append(element('span', '', 'Toque se não iniciar')); start.onclick = () => playback.manual(card);
     const details = element('div', 'details');
-    const offer = element('a', 'offer', 'Ver oferta'); offer.href = item.affiliate; offer.target = '_blank'; offer.rel = 'sponsored noopener noreferrer'; offer.append(element('span', '', '↗'));
+    const offer = element('a', 'offer', /(^|\.)(shopee\.com\.br|shope\.ee)$/.test(new URL(item.affiliate).hostname) ? 'Comprar na Shopee' : 'Comprar no Mercado Livre'); offer.href = item.affiliate; offer.target = '_blank'; offer.rel = 'sponsored noopener noreferrer'; offer.append(element('span', '', '↗'));
     offer.addEventListener('click', () => window.RDCRecordFeedOffer?.(item));
     const secondary = element('div', 'secondary');
     const product = element('a', '', 'Detalhes do produto'); product.href = item.productPath; product.target = '_blank'; product.rel = 'noopener noreferrer';
