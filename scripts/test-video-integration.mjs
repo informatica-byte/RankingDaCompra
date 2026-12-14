@@ -80,3 +80,10 @@ test('duas lojas no mesmo vídeo preservam URLs e rejeitam campo de loja trocado
  assert.equal(admin.affiliateLinks({...row,affiliateUrl:row.shopeeAffiliateUrl}).length,2);
  for(const affiliate of [row.shopeeAffiliateUrl,row.mercadoLivreAffiliateUrl])assert.ok(analytics.offerData({id:'video_nzOv8It_lLE',affiliate}));
 });
+
+test('comparação transacional ignora ordem das chaves retornadas pelo Firestore, mas mantém ordem dos vídeos',()=>{
+ const a={youtubeShowcaseItems:[{youtubeUrl:'a',productUrl:'b',shopeeAffiliateUrl:'c'}]};
+ const b={youtubeShowcaseItems:[{shopeeAffiliateUrl:'c',productUrl:'b',youtubeUrl:'a'}]};
+ assert.doesNotThrow(()=>admin.assertUnchanged(a,b));
+ assert.throws(()=>admin.assertUnchanged(a,{youtubeShowcaseItems:[{...b.youtubeShowcaseItems[0],shopeeAffiliateUrl:'outro'}]}));
+});
