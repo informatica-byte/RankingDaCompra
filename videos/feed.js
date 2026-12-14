@@ -118,7 +118,7 @@ autoButton.addEventListener('click', () => {
   autoButton.textContent = enabled ? 'Automático: ligado' : 'Automático: desligado';
   playback.setAutomatic(enabled);
 });
-fetch('./dados.json').then(r => {if (!r.ok) throw Error();return r.json();}).then(data => {
+fetch('./dados.json',{cache:'no-store'}).then(r => {if (!r.ok) throw Error();return r.json();}).then(data => {
   all = data;
   if (!Array.isArray(data) || !data.length) throw new Error('Sem vídeos disponíveis');
   const categories = new Map([['', 'Para você'], ...all.map(p => [p.categoryId, p.category])]);

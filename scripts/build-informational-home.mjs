@@ -11,7 +11,7 @@ export async function buildInformationalHome(root=process.cwd()){
  const routes=new Set([...home.selection(data),...home.highlights(data).map(x=>x.product),...home.collections(data).flatMap(s=>s.products)].map(p=>new URL(p.url,'https://rankingdacompra.com.br').pathname));
  home.guides(data).forEach(g=>routes.add(g.path));
  home.needShortcuts(data).forEach(n=>routes.add(n.pair));
- home.videos(data,config).forEach(v=>routes.add(v.path));
+ home.videos(data,config).filter(v=>!v.direct).forEach(v=>routes.add(v.path));
  for(const path of routes){
   if(!sitemap.includes('<loc>https://rankingdacompra.com.br'+path+'</loc>'))throw Error('Destino fora do sitemap: '+path+'; página anterior preservada.');
   const article=await readFile(resolve(root,'.'+path),'utf8');
@@ -28,7 +28,7 @@ export async function buildInformationalHome(root=process.cwd()){
  next=next.replace(/<script id="informational-home-schema" type="application\/ld\+json">[^]*?<\/script>/g,'');
  const schema=JSON.stringify(home.structuredData(data)).replace(/</g,'\\u003c');
  next=next.replace(/\/informational-mode\.js\?v=[^"']+/g,'/informational-mode.js?v=20261118-search-filters');
- next=next.replace('</head>',()=>'<link rel="stylesheet" href="/informational-home.css?v=20261120-refresh"><script defer src="/informational-home.js?v=20261120-refresh"></script><script id="informational-home-schema" type="application/ld+json">'+schema+'</script></head>');
+ next=next.replace('</head>',()=>'<link rel="stylesheet" href="/informational-home.css?v=20261120-refresh"><script defer src="/informational-home.js?v=20261214-direct"></script><script id="informational-home-schema" type="application/ld+json">'+schema+'</script></head>');
  // Fixed content revision, not a claim that every product was reviewed today.
  const updatedSitemap=sitemap.replace(/<url>\s*<loc>https:\/\/rankingdacompra\.com\.br\/<\/loc>([^]*?)<\/url>/,block=>block.replace(/<lastmod>([^<]+)<\/lastmod>/,(tag,date)=>date.slice(0,10)<'2026-10-27'?'<lastmod>2026-10-27</lastmod>':tag));
  await buildVideoFeed(root);
