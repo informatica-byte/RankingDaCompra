@@ -91,3 +91,10 @@ test('vitrine publicada inclui as 31 categorias e só os vídeos com ficha exist
  for(const g of home.guides(data))assert.ok(html.includes('href="'+g.path+'"'));assert.doesNotMatch(html.slice(html.indexOf('<!-- static-home-products:start -->'),html.indexOf('<!-- static-home-products:end -->')),/R\$|<iframe|\d+% OFF/);
  const workflow=await read('.github/workflows/update-sitemap.yml');assert.ok(workflow.indexOf('node scripts/informational-site.mjs')<workflow.indexOf('node scripts/build-informational-home.mjs'));assert.ok(workflow.indexOf('node scripts/build-informational-home.mjs')<workflow.indexOf('node scripts/validate-site.mjs'));
 });
+
+test('home inclui vídeo direto sem cadastro e recusa afiliado de domínio estranho',()=>{
+ const row={youtubeUrl:'https://youtu.be/yVz2b0yAx3o',shopeeAffiliateUrl:'https://s.shopee.com.br/exato'};
+ const result=home.videos({products:[]},{youtubeShowcaseEnabled:true,youtubeShowcaseItems:[row]});
+ assert.equal(result.length,1);assert.equal(result[0].path,'/videos/assistir/yVz2b0yAx3o.html');assert.equal(result[0].direct,true);
+ assert.equal(home.videos({products:[]},{youtubeShowcaseEnabled:true,youtubeShowcaseItems:[{...row,shopeeAffiliateUrl:'https://evil.test/a'}]}).length,0);
+});
