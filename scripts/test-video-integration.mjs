@@ -64,3 +64,10 @@ test('afiliado por vídeo aceita Shopee e Mercado Livre sem alterar vínculo ou 
   for(const affiliateUrl of ['https://shopee.com.br.evil.test/a','https://user@meli.la/a','http://meli.la/a','javascript:alert(1)'])
     assert.throws(()=>admin.settings([{...current.youtubeShowcaseItems[0],affiliateUrl}],true,'',catalogue,current),/HTTPS/);
 });
+
+test('vídeo direto aceita só YouTube e afiliado, sem catálogo nem produto',()=>{
+  const row={youtubeUrl:'https://youtu.be/nzOv8It_lLE',affiliateUrl:'https://s.shopee.com.br/exato?x=1&y=2'};
+  assert.deepEqual(admin.settings([row],true,'',[],{}).youtubeShowcaseItems,[{...row,productUrl:''}]);
+  assert.throws(()=>admin.settings([{youtubeUrl:row.youtubeUrl}],true,'',[],{}),/afiliado/);
+  assert.throws(()=>admin.settings([{...row,affiliateUrl:'https://evil.test/a'}],true,'',[],{}),/HTTPS/);
+});

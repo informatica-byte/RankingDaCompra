@@ -11,6 +11,11 @@ test('feed conserva os vínculos exatos de vídeo, produto e afiliado publicados
   const config = JSON.parse(await readFile('site-config.json','utf8'));
   assert.ok(items.length);
   for (const item of items) {
+    if(!item.productPath){
+      assert.ok(item.id.startsWith('video_'));assert.ok(safeOffer(item.affiliate));
+      assert.ok(config.youtubeShowcaseItems.some(v=>v.youtubeUrl.includes(item.videoId)&&v.affiliateUrl===item.affiliate));
+      continue;
+    }
     const product = data.products.find(p => p.id === item.id);
     assert.equal(new URL(product.url).pathname,item.productPath);
     assert.equal(item.title,product.title);
@@ -60,4 +65,21 @@ test('publicação conserva afiliado específico do vídeo e fallback sem modifi
       assert.equal(await readFile(join(root,'produto/p1.html'),'utf8'),page);
     }
   }finally{await rm(root,{recursive:true,force:true});}
+});
+
+test('feed gera vídeos diretos sem produtos e mantém ordem, desativação e links exatos',async()=>{
+ const {publicSiteConfig}=await import('./public-site-config.mjs');
+ const root=await mkdtemp(join(tmpdir(),'rdc-direct-'));
+ try{
+  await writeFile(join(root,'informational-catalogue.json'),JSON.stringify({products:[]}));
+  const rows=[{youtubeUrl:'https://youtu.be/nzOv8It_lLE',affiliateUrl:'https://s.shopee.com.br/exato?x=1&y=2'},{youtubeUrl:'https://youtu.be/QXMnKMMT-jo',affiliateUrl:'https://meli.la/exato'}];
+  const config=publicSiteConfig({}, {youtubeShowcaseEnabled:true,youtubeShowcaseItems:rows});
+  await writeFile(join(root,'site-config.json'),JSON.stringify(config));
+  assert.deepEqual(await buildVideoFeed(root),{videos:2});
+  const data=JSON.parse(await readFile(join(root,'videos/dados.json'),'utf8'));
+  assert.deepEqual(data.map(v=>v.affiliate),rows.map(r=>r.affiliateUrl));
+  assert.ok(data.every(v=>!v.productPath&&v.id.startsWith('video_')));
+  await writeFile(join(root,'site-config.json'),JSON.stringify({...config,youtubeShowcaseEnabled:false}));
+  assert.deepEqual(await buildVideoFeed(root),{videos:0});
+ }finally{await rm(root,{recursive:true,force:true});}
 });
