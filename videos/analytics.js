@@ -5,8 +5,8 @@
   function offerData(item){
     if(!/^[A-Za-z0-9_-]{1,100}$/.test(item?.id||''))return null;
     let url;try{url=new URL(item.affiliate);}catch{return null;}
-    if(url.protocol!=='https:'||url.username||url.password||url.port||!/(^|\.)(meli\.la|mercadolivre\.com\.br|shopee\.com\.br)$/.test(url.hostname))return null;
-    return {id:item.id,title:String(item.title||'').slice(0,180),category:String(item.category||'').slice(0,100),marketplace:/(^|\.)shopee\.com\.br$/.test(url.hostname)?'shopee':'mercado_livre'};
+    if(url.protocol!=='https:'||url.username||url.password||url.port||!/(^|\.)(meli\.la|mercadolivre\.com\.br|shopee\.com\.br|shope\.ee)$/.test(url.hostname))return null;
+    return {id:item.id,title:String(item.title||'').slice(0,180),category:String(item.category||'').slice(0,100),marketplace:/(^|\.)(shopee\.com\.br|shope\.ee)$/.test(url.hostname)?'shopee':'mercado_livre'};
   }
   function record(item,host){
     const data=offerData(item);

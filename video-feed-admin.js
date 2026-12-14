@@ -6,6 +6,7 @@
   const FIELDS=['youtubeShowcaseEnabled','youtubeShowcaseTitle','youtubeShowcaseLinks','youtubeShowcaseItems'];
   function videoId(value){try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.port)return '';let id='';if(['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname))id=u.pathname==='/watch'?u.searchParams.get('v'):u.pathname.match(/^\/(?:shorts|embed)\/([\w-]{11})\/?$/)?.[1];else if(u.hostname==='youtu.be')id=u.pathname.slice(1);return /^[\w-]{11}$/.test(id||'')?id:'';}catch{return '';}}
   function productPath(value){try{const u=new URL(value,SITE);return u.origin===SITE&&!u.search&&!u.hash&&!u.username&&!u.password&&/^\/produto\/[A-Za-z0-9_-]+\.html$/.test(u.pathname)?u.pathname:'';}catch{return '';}}
+  function affiliateStore(value){try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.port)return '';if(/(^|\.)(shopee\.com\.br|shope\.ee)$/.test(u.hostname))return 'Shopee';if(/(^|\.)(meli\.la|mercadolivre\.com\.br|mercadolibre\.com)$/.test(u.hostname))return 'Mercado Livre';return '';}catch{return '';}}
   function signature(config={}){return JSON.stringify(FIELDS.map(k=>config[k]??null));}
   function assertUnchanged(current,expected){if(signature(current)!==signature(expected))throw Error('A seleção mudou em outra sessão. Recarregue antes de salvar; nada foi sobrescrito.');}
   function settings(rows,enabled,title,catalogue,original={}){
@@ -18,7 +19,9 @@
       if(!videoId(youtubeUrl)||!productPath(productUrl))throw Error('Confira o link do YouTube e a página exata do produto em cada linha.');
       if(seen.has(videoId(youtubeUrl)))throw Error('O mesmo vídeo não pode aparecer duas vezes.');seen.add(videoId(youtubeUrl));
       if(!available.has(productPath(productUrl))&&!preserved.has(JSON.stringify([youtubeUrl,productUrl])))throw Error('Um novo vídeo precisa apontar para um produto do catálogo publicado.');
-      return {youtubeUrl,productUrl};
+      const affiliateUrl=String(row.affiliateUrl||'').trim();
+      if(affiliateUrl&&!affiliateStore(affiliateUrl))throw Error('Use um link HTTPS de afiliado da Shopee ou do Mercado Livre.');
+      return {youtubeUrl,productUrl,...(affiliateUrl?{affiliateUrl}:{})};
     });
     return {youtubeShowcaseEnabled:Boolean(enabled),youtubeShowcaseTitle:String(title||'Vídeos do Ranki: produtos em destaque').trim().slice(0,80),youtubeShowcaseLinks:items.map(x=>x.youtubeUrl),youtubeShowcaseItems:items};
   }
@@ -32,9 +35,11 @@
       const row=el('div');row.className='video-feed-row';
       const videoLabel=el('label','Link do vídeo no YouTube'),video=el('input');video.type='url';video.dataset.videoUrl='';video.value=item?.youtubeUrl||'';videoLabel.append(video);
       const productLabel=el('label','Página correspondente no Ranking da Compra'),product=el('input');product.type='url';product.dataset.videoProduct='';product.value=item?.productUrl||'';productLabel.append(product);
+      const affiliateLabel=el('label','Link de afiliado deste vídeo (opcional)'),affiliate=el('input');affiliate.type='url';affiliate.dataset.videoAffiliate='';affiliate.value=item?.affiliateUrl||'';affiliate.placeholder='Link da Shopee ou do Mercado Livre';affiliateLabel.append(affiliate);
+      const help=el('p','Deixe vazio para usar o link da página do produto. Confira se o link corresponde ao produto e à variante do vídeo. O cadastro do produto será preservado.');
       const actions=el('div');actions.className='video-feed-row-actions';
       for(const [label,action] of [['↑ Subir',()=>{if(row.previousElementSibling)row.parentNode.insertBefore(row,row.previousElementSibling);}],['↓ Descer',()=>{if(row.nextElementSibling)row.parentNode.insertBefore(row.nextElementSibling,row);}],['Retirar da seleção',()=>row.remove()]]){const b=el('button',label);b.type='button';b.onclick=()=>{if(!pending)action();};actions.append(b);}
-      row.append(videoLabel,productLabel,actions);
+      row.append(videoLabel,productLabel,affiliateLabel,help,actions);
       if(item?.productUrl&&!catalogue.some(p=>productPath(p.url)===productPath(item.productUrl)))row.append(el('p','Fora do catálogo ativo: vínculo preservado, mas o feed não o exibe.'));
       form.querySelector('[data-video-rows]').append(row);
     };
@@ -59,7 +64,7 @@
           if(pending)return;
           const button=form.querySelector('[data-video-save]');
           try{
-            const rows=[...form.querySelectorAll('.video-feed-row')].map(r=>({youtubeUrl:r.querySelector('[data-video-url]').value,productUrl:r.querySelector('[data-video-product]').value}));
+            const rows=[...form.querySelectorAll('.video-feed-row')].map(r=>({youtubeUrl:r.querySelector('[data-video-url]').value,productUrl:r.querySelector('[data-video-product]').value,affiliateUrl:r.querySelector('[data-video-affiliate]').value}));
             const next=settings(rows,form.querySelector('[data-video-enabled]').checked,form.querySelector('[data-video-title]').value,catalogue,config);
             pending=true;form.querySelectorAll('button,input').forEach(e=>e.disabled=true);status.textContent='Salvando somente a seleção de vídeos…';
             await saveConfig(next,original);original={...original,...next};Object.assign(config,next);
@@ -77,5 +82,5 @@
     }
     if(new URLSearchParams(location.search).has('feedVideo'))host.querySelector('details').open=true;
   }
-  return {videoId,productPath,signature,assertUnchanged,settings,mount};
+  return {videoId,productPath,affiliateStore,signature,assertUnchanged,settings,mount};
 });
