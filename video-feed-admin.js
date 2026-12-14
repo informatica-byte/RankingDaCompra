@@ -16,7 +16,8 @@
     }
     return links;
   }
-  function signature(config={}){return JSON.stringify(FIELDS.map(k=>config[k]??null));}
+  function canonical(value){if(Array.isArray(value))return value.map(canonical);if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical(value[key])]));return value;}
+  function signature(config={}){return JSON.stringify(canonical(FIELDS.map(k=>config[k]??null)));}
   function assertUnchanged(current,expected){if(signature(current)!==signature(expected))throw Error('A seleção mudou em outra sessão. Recarregue antes de salvar; nada foi sobrescrito.');}
   function settings(rows,enabled,title,catalogue,original={}){
     if(rows.length>20||enabled&&!rows.length)throw Error('Escolha de 1 a 20 vídeos para ativar o feed.');
