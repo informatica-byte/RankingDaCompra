@@ -1,5 +1,24 @@
 [
   {
+    "id": "video_RNYiqUMGYSE",
+    "videoId": "RNYiqUMGYSE",
+    "title": "Confira o produto na Shopee",
+    "category": "Shopee",
+    "categoryId": "shopee",
+    "image": "/og-ranking-da-compra.png",
+    "affiliate": "https://s.shopee.com.br/1BOhe1AmTo",
+    "offers": [
+      {
+        "store": "Shopee",
+        "url": "https://s.shopee.com.br/1BOhe1AmTo"
+      },
+      {
+        "store": "Mercado Livre",
+        "url": "https://meli.la/2488GKs"
+      }
+    ]
+  },
+  {
     "id": "video_LIBqOHtZOJM",
     "videoId": "LIBqOHtZOJM",
     "title": "Confira o produto na Shopee",
