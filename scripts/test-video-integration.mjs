@@ -87,3 +87,9 @@ test('comparação transacional ignora ordem das chaves retornadas pelo Firestor
  assert.doesNotThrow(()=>admin.assertUnchanged(a,b));
  assert.throws(()=>admin.assertUnchanged(a,{youtubeShowcaseItems:[{...b.youtubeShowcaseItems[0],shopeeAffiliateUrl:'outro'}]}));
 });
+
+test('seleção aceita mais de vinte vídeos sem truncar e mantém proteção de tamanho',()=>{
+ const rows=Array.from({length:35},(_,i)=>({youtubeUrl:'https://youtu.be/'+String(i).padStart(11,'a'),shopeeAffiliateUrl:'https://s.shopee.com.br/exato'+i}));
+ const saved=admin.settings(rows,true,'',[],{});assert.equal(saved.youtubeShowcaseItems.length,35);
+ assert.throws(()=>admin.settings([{...rows[0],shopeeAffiliateUrl:'https://s.shopee.com.br/'+ 'a'.repeat(800001)}],true,'',[],{}),/armazenamento/);
+});

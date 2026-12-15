@@ -18,7 +18,7 @@ export async function buildVideoFeed(root = process.cwd()) {
   const items = [];
   const linked=new Map(home.videos(data,config).map(clip=>[clip.id,clip]));
   const seen=new Set();
-  for (const selected of (config.youtubeShowcaseEnabled===true?config.youtubeShowcaseItems||[]:[]).slice(0,20)) {
+  for (const selected of (config.youtubeShowcaseEnabled===true?config.youtubeShowcaseItems||[]:[])) {
     const videoId=home.videoId(selected.youtubeUrl);
     if(!videoId||seen.has(videoId))continue;
     seen.add(videoId);

@@ -20,7 +20,8 @@
   function signature(config={}){return JSON.stringify(canonical(FIELDS.map(k=>config[k]??null)));}
   function assertUnchanged(current,expected){if(signature(current)!==signature(expected))throw Error('A seleção mudou em outra sessão. Recarregue antes de salvar; nada foi sobrescrito.');}
   function settings(rows,enabled,title,catalogue,original={}){
-    if(rows.length>20||enabled&&!rows.length)throw Error('Escolha de 1 a 20 vídeos para ativar o feed.');
+    if(enabled&&!rows.length)throw Error('Adicione pelo menos um vídeo para ativar o feed.');
+    if(new TextEncoder().encode(JSON.stringify(rows)).length>800000)throw Error('A seleção atingiu o limite técnico de armazenamento. Nada foi removido; entre em contato para ampliar o formato.');
     const available=new Set(catalogue.map(p=>productPath(p.url)));
     const preserved=new Set((original.youtubeShowcaseItems||[]).map(x=>JSON.stringify([x.youtubeUrl,x.productUrl])));
     const seen=new Set();
@@ -72,11 +73,11 @@
         form.innerHTML='<div class="video-feed-quick"><button type="button" data-video-add>＋ Adicionar vídeo</button><a href="/videos/" target="_blank" rel="noopener noreferrer">Ver vídeos no site ↗</a></div><details class="video-feed-options"><summary>Opções da seleção</summary><label>Título da seleção<input type="text" maxlength="80" data-video-title></label><label class="video-feed-check"><input type="checkbox" data-video-enabled> Exibir seleção no feed</label><a href="/estudio-videos.html">Abrir estúdio</a></details><div data-video-candidate hidden></div><div data-video-rows></div><div class="video-feed-publish"><div class="video-feed-actions"><button type="button" data-video-save>1. Salvar vídeos</button><a data-video-publish href="https://github.com/informatica-byte/RankingDaCompra/actions/workflows/update-sitemap.yml" target="_blank" rel="noopener noreferrer">2. Publicar no site ↗</a></div><p data-video-help>Salve primeiro. Depois, abra Publicar no site e, no GitHub, escolha main e toque em Run workflow (Executar fluxo). Aguarde a conclusão para os vídeos aparecerem.</p></div>';
         form.querySelector('[data-video-title]').value=config.youtubeShowcaseTitle||'';form.querySelector('[data-video-enabled]').checked=config.youtubeShowcaseEnabled===true;
         (config.youtubeShowcaseItems||[]).forEach(addRow);
-        form.querySelector('[data-video-add]').onclick=()=>{if(pending)return;if(form.querySelectorAll('.video-feed-row').length>=20){status.textContent='Você já tem 20 vídeos. Retire um antes de adicionar outro.';return;}addRow();};
+        form.querySelector('[data-video-add]').onclick=()=>{if(pending)return;addRow();};
         const query=new URLSearchParams(location.search),candidateId=query.get('feedProduct'),candidateUrl=query.get('feedVideo'),candidate=catalogue.find(p=>p.id===candidateId);
         if(candidate&&videoId(candidateUrl)){
           const box=form.querySelector('[data-video-candidate]');box.hidden=false;box.append(el('p','Vídeo vindo do estúdio: '+candidate.title));
-          const button=el('button','Adicionar vídeo do estúdio à seleção');button.type='button';button.onclick=()=>{if(pending)return;if(form.querySelectorAll('.video-feed-row').length>=20){status.textContent='Limite de 20 vídeos; revise a seleção antes de adicionar.';return;}addRow({youtubeUrl:candidateUrl,productUrl:new URL(candidate.url,SITE).href});button.disabled=true;status.textContent='Vídeo incluído no rascunho. Revise e salve para confirmar.';};box.append(button);
+          const button=el('button','Adicionar vídeo do estúdio à seleção');button.type='button';button.onclick=()=>{if(pending)return;addRow({youtubeUrl:candidateUrl,productUrl:new URL(candidate.url,SITE).href});button.disabled=true;status.textContent='Vídeo incluído no rascunho. Revise e salve para confirmar.';};box.append(button);
         }
         form.querySelector('[data-video-save]').onclick=async()=>{
           if(pending)return;

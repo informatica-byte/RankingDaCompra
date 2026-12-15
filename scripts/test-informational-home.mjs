@@ -98,3 +98,8 @@ test('home inclui vídeo direto sem cadastro e recusa afiliado de domínio estra
  assert.equal(result.length,1);assert.equal(result[0].path,'/videos/assistir/yVz2b0yAx3o.html');assert.equal(result[0].direct,true);
  assert.equal(home.videos({products:[]},{youtubeShowcaseEnabled:true,youtubeShowcaseItems:[{...row,shopeeAffiliateUrl:'https://evil.test/a'}]}).length,0);
 });
+
+test('home não corta a seleção em vinte vídeos',()=>{
+ const rows=Array.from({length:35},(_,i)=>({youtubeUrl:'https://youtu.be/'+String(i).padStart(11,'a'),shopeeAffiliateUrl:'https://s.shopee.com.br/exato'}));
+ assert.equal(home.videos({products:[]},{youtubeShowcaseEnabled:true,youtubeShowcaseItems:rows}).length,35);
+});
