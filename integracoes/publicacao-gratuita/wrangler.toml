@@ -6,3 +6,7 @@ workers_dev = true
 enabled = false
 # Usar somente Workers Free. NÃ£o habilitar plano pago, KV, D1, cron ou Durable Objects.
 # GITHUB_PUBLISH_TOKEN Ã© um Secret configurado na conta, nunca neste arquivo.
+
+# GitHub App: GITHUB_APP_ID e GITHUB_APP_INSTALLATION_ID identificam o app privado.
+# GITHUB_APP_PRIVATE_KEY é Secret somente na Cloudflare; nunca em Git ou no navegador.
+# Durante a migração, o token anterior funciona somente enquanto não há configuração do App.
