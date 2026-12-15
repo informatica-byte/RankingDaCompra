@@ -1,0 +1,8 @@
+name = "rankingdacompra-publicar"
+main = "worker.mjs"
+compatibility_date = "2026-12-15"
+workers_dev = true
+[observability]
+enabled = false
+# Usar somente Workers Free. Não habilitar plano pago, KV, D1, cron ou Durable Objects.
+# GITHUB_PUBLISH_TOKEN é um Secret configurado na conta, nunca neste arquivo.
