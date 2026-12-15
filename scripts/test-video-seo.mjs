@@ -22,3 +22,23 @@ test('página de vídeo tem schema factual, sitemap idempotente e dois afiliados
   await writeFile(join(root,'videos/metadata.json'),'{}');await buildVideoPages(root);const noDate=await readFile(join(root,'videos/assistir/'+item.videoId+'.html'),'utf8');assert.doesNotMatch(noDate,/uploadDate/);
  }finally{await rm(root,{recursive:true,force:true});}
 });
+
+test('todos os vídeos publicados têm página indexável e campos essenciais do VideoObject',async()=>{
+ const items=JSON.parse(await readFile('videos/dados.json','utf8'));
+ const sitemap=await readFile('sitemap.xml','utf8');
+ const metadata=JSON.parse(await readFile('videos/metadata.json','utf8'));
+ for(const item of items){
+  const path='/videos/assistir/'+item.videoId+'.html',html=await readFile('.'+path,'utf8');
+  const graph=JSON.parse(html.match(/application\/ld\+json">([^]*?)<\/script>/)[1]);
+  const video=graph['@graph'].find(node=>node['@type']==='VideoObject');
+  for(const field of ['name','description','thumbnailUrl','embedUrl'])assert.ok(video[field],item.videoId+': '+field);
+  if(metadata[item.videoId]?.uploadDate){
+  assert.ok(Number.isFinite(Date.parse(video.uploadDate)));
+  assert.equal(video.uploadDate,metadata[item.videoId].uploadDate);
+  assert.equal(metadata[item.videoId].source,'https://www.youtube.com/watch?v='+item.videoId);
+  }else assert.equal(video.uploadDate,undefined);
+  assert.ok(sitemap.includes('https://rankingdacompra.com.br'+path));
+  assert.match(html,/name="robots" content="index,follow/);
+  for(const offer of item.offers?.length?item.offers:[{url:item.affiliate}])assert.ok(html.includes(offer.url.replaceAll('&','&amp;')));
+ }
+});
