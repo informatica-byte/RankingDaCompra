@@ -3,7 +3,7 @@ import {readFile,mkdir} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 const {chromium}=await import(pathToFileURL(process.env.RDC_PLAYWRIGHT_MODULE));
 const source=await readFile('growth-tools.js','utf8'),html=await readFile('dashboard.html','utf8'),css=await readFile('dashboard-mobile.css','utf8');
-const video=source.match(/<p class="showcase-admin-help"><b>Cadastre de 3 a 20 vídeos[^]*?<\/p>/)[0];
+const video=source.match(/<p class="showcase-admin-help"><b>Cadastre pelo menos 3 vídeos[^]*?<\/p>/)[0];
 const help=source.match(/<p class="seasonal-admin-help">Depois de salvar[^]*?<\/p>/)[0];
 const preview=source.match(/preview.innerHTML = `([^]*?)`;/)[1].replace(/\$\{escapeHtml\(RANKI_THEME_IMAGES\[id\]\)\}/g,'').replace(/\$\{escapeHtml\(theme.name\)\}/g,'Black Friday').replace(/\$\{escapeHtml\(theme.icon\)\}/g,'⚡');
 assert.doesNotMatch(video+help+preview,/preço|histórico/i);assert.match(preview,/características, vantagens e limitações/);

@@ -131,8 +131,8 @@ has(growthTools, /id="growth-youtube-items"/, "campos separados de vídeo e prod
 has(growthTools, /data-youtube-url/, "campo específico do YouTube ausente", "growth-tools.js");
 has(growthTools, /data-product-url/, "campo específico do produto ausente", "growth-tools.js");
 has(growthTools, /function youtubePairEntries\(/, "leitura conjunta dos campos de vídeo e produto ausente", "growth-tools.js");
-has(growthTools, /entries\.length < 3 \|\| entries\.length > 20/, "limite entre três e vinte vídeos não é protegido", "growth-tools.js");
-has(growthTools, /rows\.length >= 20/, "botão de adicionar não respeita o máximo de vinte vídeos", "growth-tools.js");
+has(growthTools, /entries\.length < 3/, "mínimo de três vídeos ativos não é protegido", "growth-tools.js");
+has(growthTools, /const rows = Array\.isArray\(items\) \? \[\.\.\.items\] : \[\]/, "painel ainda corta a seleção em vinte vídeos", "growth-tools.js");
 if (/id="growth-youtube-links"/.test(growthTools)) fail("growth-tools.js: campo único antigo de vídeos voltou ao painel");
 has(growthTools, /youtube-nocookie\.com\/embed/, "player privado do YouTube ausente", "growth-tools.js");
 has(growthTools, /playlist=\$\{encodeURIComponent\(ids\.join\(","\)\)\}/, "reprodução automática sequencial ausente", "growth-tools.js");
@@ -147,7 +147,7 @@ has(growthTools, /A pesquisa da IA atingiu o limite temporário/, "painel não i
 if (!siteConfig.promotionSeoTitle || !Array.isArray(siteConfig.youtubeShowcaseLinks) || !Array.isArray(siteConfig.youtubeShowcaseItems) || typeof siteConfig.youtubeShowcaseEnabled !== 'boolean') {
   fail("site-config.json: configuração inicial segura da vitrine de vídeos ou do título SEO ausente");
 }
-if (siteConfig.youtubeShowcaseEnabled && (siteConfig.youtubeShowcaseLinks.length < 3 || siteConfig.youtubeShowcaseLinks.length > 20)) fail('site-config.json: sequência ativa deve ter de 3 a 20 vídeos');
+if (siteConfig.youtubeShowcaseEnabled && siteConfig.youtubeShowcaseLinks.length < 3) fail('site-config.json: sequência ativa deve ter pelo menos 3 vídeos');
 const seoPriorities = await readFile(resolve("seo-priorities.js"), "utf8");
 has(seoPriorities, /id:\s*"celular"/, "prioridade de celulares ausente", "seo-priorities.js");
 has(seoPriorities, /id:\s*"notebook"/, "prioridade de notebooks ausente", "seo-priorities.js");
