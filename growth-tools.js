@@ -1100,7 +1100,7 @@
   }
 
   function renderYoutubePairFields(host, items = []) {
-    const rows = (Array.isArray(items) ? items : []).slice(0, 20);
+    const rows = Array.isArray(items) ? [...items] : [];
     while (rows.length < 3) rows.push({ youtubeUrl: "", productUrl: "" });
     host.innerHTML = rows.map((item, index) => youtubePairRow(index, item)).join("");
     host.querySelectorAll("[data-remove-youtube-pair]").forEach(button => { button.hidden = rows.length <= 3; });
@@ -1385,7 +1385,7 @@
         </div>
         </div><p>Para escolher produtos, rankings e o título permanente, use <a href="#best-choices-dashboard">Melhores escolhas</a> na Central.</p><label for="growth-youtube-title">Título da pequena vitrine de vídeos</label>
         <input id="growth-youtube-title" type="text" maxlength="80" placeholder="Vídeos do Ranki: produtos em destaque">
-        <p class="showcase-admin-help"><b>Cadastre de 3 a 20 vídeos.</b> Em cada linha, cole o vídeo do YouTube e a página exata do produto correspondente. O cartão com foto, nome e acesso à ficha informativa será criado automaticamente sobre o vídeo.</p>
+        <p class="showcase-admin-help"><b>Cadastre pelo menos 3 vídeos.</b> Em cada linha, cole o vídeo do YouTube e a página exata do produto correspondente. O cartão com foto, nome e acesso à ficha informativa será criado automaticamente sobre o vídeo.</p>
         <div id="growth-youtube-items" class="video-pair-list" aria-label="Vídeos e produtos correspondentes"></div>
         <button id="growth-youtube-add" type="button">+ Adicionar outro vídeo</button>
         <div class="growth-row"><label><input id="growth-youtube-enabled" type="checkbox"> Exibir e reproduzir a sequência automaticamente na vitrine</label></div>
@@ -1452,10 +1452,6 @@
     youtubeEnabled.checked = config?.youtubeShowcaseEnabled === true;
     youtubeAdd.addEventListener("click", () => {
       const rows = youtubeItems.querySelectorAll("[data-youtube-pair]");
-      if (rows.length >= 20) {
-        showcaseStatus.textContent = "O limite da vitrine é de 20 vídeos.";
-        return;
-      }
       youtubeItems.insertAdjacentHTML("beforeend", youtubePairRow(rows.length));
       youtubeItems.querySelectorAll("[data-remove-youtube-pair]").forEach(button => { button.hidden = false; });
       youtubeItems.querySelector("[data-youtube-pair]:last-child [data-youtube-url]")?.focus();
@@ -1659,8 +1655,8 @@
         promotionTitle.focus();
         return;
       }
-      if (showVideos && (entries.length < 3 || entries.length > 20)) {
-        showcaseStatus.textContent = "Para ativar a vitrine, informe de 3 a 20 linhas com links válidos e diferentes do YouTube.";
+      if (showVideos && entries.length < 3) {
+        showcaseStatus.textContent = "Para ativar a vitrine, informe pelo menos 3 linhas com links válidos e diferentes do YouTube.";
         (entries[0]?.row.querySelector("[data-youtube-url]") || youtubeItems.querySelector("[data-youtube-url]"))?.focus();
         return;
       }
@@ -1695,7 +1691,7 @@
         renderYoutubePairFields(youtubeItems, items);
         showcaseStatus.textContent = showVideos
           ? `✓ Sequência com ${links.length} vídeos salva no painel. Publique a vitrine para atualizar o site. Nenhum vídeo foi armazenado no Firebase.`
-          : "✓ Título salvo no painel. Publique a vitrine para atualizar o site. Os vídeos continuam desativados até informar e ativar de 3 a 20 links.";
+          : "✓ Título salvo no painel. Publique a vitrine para atualizar o site. Os vídeos continuam desativados até informar pelo menos 3 links e ativar a vitrine.";
       } catch (error) {
         console.error(error);
         showcaseStatus.textContent = String(error?.code || "").includes("permission-denied")
