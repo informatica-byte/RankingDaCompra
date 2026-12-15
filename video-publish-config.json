@@ -1,0 +1,4 @@
+{
+  "enabled": true,
+  "endpoint": "https://rankingdacompra-publicar.informatica-6cc.workers.dev/publish"
+}
