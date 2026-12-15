@@ -85,3 +85,15 @@ test('feed gera vídeos diretos sem produtos e mantém ordem, desativação e li
   assert.deepEqual(await buildVideoFeed(root),{videos:0});
  }finally{await rm(root,{recursive:true,force:true});}
 });
+
+test('gerador preserva mais de vinte vídeos diretos na ordem salva',async()=>{
+ const root=await mkdtemp(join(tmpdir(),'rdc-many-videos-'));
+ try{
+  const rows=Array.from({length:35},(_,i)=>({youtubeUrl:'https://youtu.be/'+String(i).padStart(11,'a'),shopeeAffiliateUrl:'https://s.shopee.com.br/exato'+i}));
+  await writeFile(join(root,'informational-catalogue.json'),JSON.stringify({products:[]}));
+  await writeFile(join(root,'site-config.json'),JSON.stringify({youtubeShowcaseEnabled:true,youtubeShowcaseItems:rows}));
+  assert.deepEqual(await buildVideoFeed(root),{videos:35});
+  const result=JSON.parse(await readFile(join(root,'videos/dados.json'),'utf8'));
+  assert.deepEqual(result.map(v=>v.affiliate),rows.map(r=>r.shopeeAffiliateUrl));
+ }finally{await rm(root,{recursive:true,force:true});}
+});
