@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/8HifeO0PHT0?is=Ku6Iaf-6EUpCMAh6",
     "https://youtube.com/shorts/P5AGwYEcSq8?is=o7DzaIEx8DTWnnKr",
     "https://youtube.com/shorts/nCshJY9cuAQ?is=gdeAXm1P1pxW7nCH",
     "https://youtube.com/shorts/u2EeAjl4820?is=OT_FQWdjJoN1ddB-",
@@ -41,6 +42,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/8HifeO0PHT0?is=Ku6Iaf-6EUpCMAh6",
+      "productUrl": "",
+      "videoTitle": "Tênis Mizuno Wave Prophecy",
+      "videoDescription": "Vídeo apresenta o tênis Mizuno Wave Prophecy na cor preta, exibindo detalhes do solado vazado, cadarços, acabamento e o calçado em uso ao caminhar em ambiente urbano à noite.",
+      "mercadoLivreAffiliateUrl": "https://meli.la/2WEfDon"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/P5AGwYEcSq8?is=o7DzaIEx8DTWnnKr",
       "productUrl": "",
@@ -296,5 +304,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T19:47:08.662Z"
+  "generatedAt": "2026-12-16T23:52:30.852Z"
 }
