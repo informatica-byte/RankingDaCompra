@@ -89,11 +89,19 @@
   },
   "cmFtnGhywcI": {
     "uploadDate": "2026-12-16T03:54:49-08:00",
-    "source": "https://www.youtube.com/watch?v=cmFtnGhywcI"
+    "source": "https://www.youtube.com/watch?v=cmFtnGhywcI",
+    "title": "Aplicação de pretinho para pneus",
+    "description": "O vídeo mostra a aplicação de um produto na lateral do pneu. Confira identificação, instruções de uso e cuidados recomendados pelo fabricante.",
+    "titleSource": "https://www.youtube.com/watch?v=cmFtnGhywcI",
+    "titleEvidence": "Descrição do conteúdo visual e da identificação legível no vídeo, sem inferir modelo ou desempenho."
   },
   "rcuAJtQ3-WA": {
     "uploadDate": "2026-12-16T06:30:35-08:00",
-    "source": "https://www.youtube.com/watch?v=rcuAJtQ3-WA"
+    "source": "https://www.youtube.com/watch?v=rcuAJtQ3-WA",
+    "title": "Smartphone — apresentação da tela e do aparelho",
+    "description": "Veja a tela e o aparelho mostrados no vídeo. Confira marca, modelo, memória, conectividade e versão diretamente na oferta antes da compra.",
+    "titleSource": "https://www.youtube.com/watch?v=rcuAJtQ3-WA",
+    "titleEvidence": "Descrição do conteúdo visual e da identificação legível no vídeo, sem inferir modelo ou desempenho."
   },
   "5gamd_LEnsk": {
     "title": "Porta-papel higiênico de parede com prateleira",
@@ -118,5 +126,13 @@
     "titleEvidence": "Identificação visual do conteúdo e dos rótulos legíveis do vídeo; sem inferir modelo ou características não confirmadas.",
     "uploadDate": "2026-12-14T12:53:10-08:00",
     "source": "https://www.youtube.com/watch?v=Kvn1Q34Y--M"
+  },
+  "_h_jEEbKK6A": {
+    "title": "Camisa de ciclismo com bolsos traseiros",
+    "description": "O vídeo apresenta uma camisa de ciclismo e seus bolsos traseiros. Confira tamanho, tecido, fechamento e características da versão anunciada.",
+    "titleSource": "https://www.youtube.com/watch?v=_h_jEEbKK6A",
+    "titleEvidence": "Descrição do conteúdo visual e da identificação legível no vídeo, sem inferir modelo ou desempenho.",
+    "uploadDate": "2026-12-16T04:01:24-08:00",
+    "source": "https://www.youtube.com/watch?v=_h_jEEbKK6A"
   }
 }
