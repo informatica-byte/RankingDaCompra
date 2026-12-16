@@ -21,7 +21,7 @@ export async function verify(token,fetcher=fetch){
  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode(parts[2]),new TextEncoder().encode(parts[0]+'.'+parts[1])))throw Error('auth');
  return claims.sub;
 }
-// Credenciais temporárias de instalação são criadas sob demanda, sem renovação mensal.
+// Credenciais temporÃ¡rias de instalaÃ§Ã£o sÃ£o criadas sob demanda, sem renovaÃ§Ã£o mensal.
 const REPOSITORY_ID=1300821562;
 const ghHeaders=token=>({Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'RankingDaCompra-publicacao','Content-Type':'application/json'});
 const base64url=bytes=>btoa(String.fromCharCode(...bytes)).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');
