@@ -6,7 +6,7 @@
   function create({start,stop,change}) {
     let active=null, playing=null, automatic=true, visible=true, paused=false;
     const halt=()=>{stop();playing=null;};
-    const resume=()=>{if(active&&automatic&&visible&&!paused&&playing!==active){playing=active;start(active,true);}};
+    const resume=()=>{if(active&&automatic&&visible&&!paused&&playing!==active){playing=active;start(active,false);}};
     return {
       select(card){
         if(card!==active){halt();active=card;paused=false;if(card)change(card);}

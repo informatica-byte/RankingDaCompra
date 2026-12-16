@@ -5,6 +5,17 @@ let all = [], shown = [], observer;
 let visibleCards = new Map();
 let youtubeApi;
 const players = new Map();
+let userMuted = false;
+let actualMuted = false;
+let activeController = null;
+let activeCard = null;
+function updateSoundButton(card = activeCard) {
+  const button = card?.querySelector('.sound');
+  if (!button) return;
+  button.textContent = actualMuted ? '🔇 Ativar som' : '🔊 Silenciar';
+  button.setAttribute('aria-label', actualMuted ? 'Ativar som do vídeo' : 'Silenciar vídeo');
+  button.setAttribute('aria-pressed', String(actualMuted));
+}
 function loadYoutubeApi() {
   if (window.YT?.Player) return Promise.resolve(window.YT);
   if (!youtubeApi) youtubeApi = new Promise((resolve,reject) => {
@@ -17,7 +28,7 @@ function loadYoutubeApi() {
   return youtubeApi;
 }
 const playback = window.RDCVideoPlayback.create({
-  start: (card, muted) => play(card, shown[Number(card.dataset.index)], muted),
+  start: card => play(card, shown[Number(card.dataset.index)], userMuted),
   stop: () => stopPlayers(),
   change: card => {
     const index = Number(card.dataset.index);
@@ -30,10 +41,14 @@ const element = (tag, cls, text) => { const e = document.createElement(tag); if 
 function stopPlayers() {
   for (const player of players.values()) { try {player.destroy();} catch {} }
   players.clear();
+  if (activeCard) { const button = activeCard.querySelector('.sound'); if (button) button.hidden = true; }
+  activeCard = null;activeController = null;
   document.querySelectorAll('.player,.close').forEach(e => e.remove());
 }
 function play(card, item, muted = false) {
   stopPlayers();
+  activeCard = card;actualMuted = muted;updateSoundButton();
+  const soundButton = card.querySelector('.sound');soundButton.hidden = false;soundButton.disabled = true;
   const player = element('div', 'player');
   const iframe = element('iframe');
   iframe.title = `Vídeo de ${item.title}`;
@@ -47,10 +62,16 @@ function play(card, item, muted = false) {
   card.append(player, close);
   loadYoutubeApi().then(YT => {
     if (!iframe.isConnected || document.hidden) return;
+    let fallbackTried = false;
     const controller = new YT.Player(iframe, {events:{onReady:event => {
       if (!iframe.isConnected || document.hidden) return;
-      if (muted) event.target.mute(); else event.target.unMute();
+      activeController = event.target;soundButton.disabled = false;
+      if (actualMuted) event.target.mute(); else event.target.unMute();
       event.target.playVideo();
+    },onAutoplayBlocked:event => {
+      if (fallbackTried || !iframe.isConnected || document.hidden) return;
+      fallbackTried = true;actualMuted = true;updateSoundButton(card);
+      try { event.target.mute();event.target.playVideo(); } catch {}
     }}});
     players.set(iframe,controller);
   }).catch(() => { /* The embedded player's native play button remains available. */ });
@@ -65,6 +86,12 @@ function render(category = '') {
     const image = element('img', 'poster'); image.src = item.image; image.alt = item.title; image.loading = index ? 'lazy' : 'eager';
     const start = element('button', 'start', '▶'); start.setAttribute('aria-label', `Assistir: ${item.title}`);
     start.append(element('span', '', 'Toque se não iniciar')); start.onclick = () => playback.manual(card);
+    const sound = element('button', 'sound', '🔊 Silenciar');sound.type = 'button';sound.hidden = true;
+    sound.onclick = () => {
+      if (!activeController || activeCard !== card) return;
+      userMuted = !actualMuted;actualMuted = userMuted;updateSoundButton(card);
+      try { if (userMuted) activeController.mute();else {activeController.unMute();activeController.playVideo();} } catch {}
+    };
     const details = element('div', 'details');
     const offer=element('div','offers');
     for(const link of (item.offers?.length?item.offers:[{url:item.affiliate}])){
@@ -78,7 +105,7 @@ function render(category = '') {
     if(item.productPath)secondary.append(product);
     const watch=element('a','','Página deste vídeo');watch.href='/videos/assistir/'+item.videoId+'.html';watch.target='_top';secondary.append(watch,youtube);
     details.append(element('span', 'kicker', 'RANKING EM VÍDEO'), element('h2', '', item.title), offer, secondary, element('p', 'disclosure', 'Link de afiliado: podemos receber comissão. Vídeo da época da gravação; confira variante, preço e condições na loja.'));
-    card.append(image, element('div', 'shade'), element('span', 'tag', item.category), start, details); feed.append(card);
+    card.append(image, element('div', 'shade'), element('span', 'tag', item.category), start, sound, details); feed.append(card);
   }
   feed.scrollTo({top:0, behavior:'instant'}); counter.textContent = `1 / ${shown.length}`;
   updateNavigation(0);

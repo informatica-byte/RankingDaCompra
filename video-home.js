@@ -12,7 +12,7 @@
     host.append(privacyStyle);
     const frame = document.createElement('iframe');
     frame.title = 'Ranking da Compra — feed de vídeos';
-    frame.src = '/videos/?v=20261210-1';
+    frame.src = '/videos/?v=20261216-audio';
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     frame.style.cssText = 'width:100%;height:100%;border:0;display:block';
