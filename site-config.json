@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/EClXVcGBUjY?is=RuUyZ_HlpzgScPM2",
     "https://youtube.com/shorts/rcuAJtQ3-WA?is=O_u9D7bhpk0TaQA3",
     "https://youtube.com/shorts/_h_jEEbKK6A?is=QW4u6bvkq90fSTOK",
     "https://youtube.com/shorts/cmFtnGhywcI?is=1Jym96YECHPHuXQF",
@@ -34,56 +35,82 @@
   ],
   "youtubeShowcaseItems": [
     {
+      "youtubeUrl": "https://youtube.com/shorts/EClXVcGBUjY?is=RuUyZ_HlpzgScPM2",
+      "productUrl": "",
+      "videoTitle": "Tonalizante Ruivo Doce de Leite Ternura 150ml Matizador Beleza Ruiva Óleo de Rícino e Sem Amônia Warm Amber Ruivo Âmbar",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/9V3rPXIWUb"
+    },
+    {
       "youtubeUrl": "https://youtube.com/shorts/rcuAJtQ3-WA?is=O_u9D7bhpk0TaQA3",
       "productUrl": "",
+      "videoTitle": "Smartphone — apresentação da tela e do aparelho",
+      "videoDescription": "Veja a tela e o aparelho mostrados no vídeo. Confira marca, modelo, memória, conectividade e versão diretamente na oferta antes da compra.",
       "mercadoLivreAffiliateUrl": "https://meli.la/33WZsri"
     },
     {
       "youtubeUrl": "https://youtube.com/shorts/_h_jEEbKK6A?is=QW4u6bvkq90fSTOK",
       "productUrl": "",
+      "videoTitle": "Camisa de ciclismo com bolsos traseiros",
+      "videoDescription": "O vídeo apresenta uma camisa de ciclismo e seus bolsos traseiros. Confira tamanho, tecido, fechamento e características da versão anunciada.",
       "shopeeAffiliateUrl": "https://s.shopee.com.br/6AnPEy3SsL"
     },
     {
       "youtubeUrl": "https://youtube.com/shorts/cmFtnGhywcI?is=1Jym96YECHPHuXQF",
       "productUrl": "",
+      "videoTitle": "Aplicação de pretinho para pneus",
+      "videoDescription": "O vídeo mostra a aplicação de um produto na lateral do pneu. Confira identificação, instruções de uso e cuidados recomendados pelo fabricante.",
       "shopeeAffiliateUrl": "https://s.shopee.com.br/5qAYpy66tZ"
     },
     {
       "youtubeUrl": "https://youtube.com/shorts/EQf_1Vi1UGk?is=NOA-Ux2aT_Cf6lGo",
       "productUrl": "",
+      "videoTitle": "Tênis casual com solado colorido",
+      "videoDescription": "Veja no vídeo os tênis com solados em diferentes cores. Confira numeração, material e variante diretamente no anúncio.",
       "shopeeAffiliateUrl": "https://s.shopee.com.br/8po9EwGUWv"
     },
     {
       "youtubeUrl": "https://youtube.com/shorts/5gamd_LEnsk?is=kM6r3D3CJLekaJss",
       "productUrl": "",
+      "videoTitle": "Porta-papel higiênico de parede com prateleira",
+      "videoDescription": "Veja o suporte de parede para papel higiênico com prateleira superior mostrado no vídeo. Confira medidas, acabamento e forma de instalação na loja.",
       "shopeeAffiliateUrl": "https://s.shopee.com.br/907ZQrcotM"
     },
     {
       "youtubeUrl": "https://youtube.com/shorts/RNYiqUMGYSE?is=yZ6cVDO3bpT8Phbr",
       "productUrl": "",
+      "videoTitle": "Aplicação de produto para brilho na pintura automotiva",
+      "videoDescription": "O vídeo mostra a aplicação de um produto na pintura do carro com um pano. Confira a identificação, as instruções e as superfícies indicadas no anúncio.",
       "shopeeAffiliateUrl": "https://s.shopee.com.br/1BOhe1AmTo",
       "mercadoLivreAffiliateUrl": "https://meli.la/2488GKs"
     },
     {
       "youtubeUrl": "https://youtube.com/shorts/LIBqOHtZOJM?feature=shared",
       "productUrl": "",
+      "videoTitle": "Limpador multissuperfícies Z8 Alien",
+      "videoDescription": "Conheça a embalagem do limpador multissuperfícies Z8 Alien mostrado no vídeo. Confira diluição, superfícies indicadas e instruções do fabricante na loja.",
       "shopeeAffiliateUrl": "https://s.shopee.com.br/1Li70IstPD"
     },
     {
       "youtubeUrl": "https://youtube.com/shorts/Kvn1Q34Y--M?is=kBCe52GNCNMi5tE5",
       "productUrl": "",
+      "videoTitle": "Diaglin Original em gotas — apresentação da embalagem",
+      "videoDescription": "O vídeo apresenta um frasco com conta-gotas identificado como Diaglin Original. A apresentação não comprova efeitos de saúde; confira composição e orientações do fabricante.",
       "shopeeAffiliateUrl": "https://s.shopee.com.br/9AQyDleRqT",
       "mercadoLivreAffiliateUrl": "https://meli.la/18pWKby"
     },
     {
       "youtubeUrl": "https://youtube.com/shorts/ADZCEGo7PYw",
       "productUrl": "",
+      "videoTitle": "Produto para lavagem automotiva — diluição no balde",
+      "videoDescription": "O vídeo mostra um produto líquido sendo diluído em um balde para lavagem automotiva. Confira o nome, a diluição e as instruções de uso no anúncio.",
       "shopeeAffiliateUrl": "https://s.shopee.com.br/6L6mZy8vCW",
       "mercadoLivreAffiliateUrl": "https://meli.la/2F8qxii"
     },
     {
       "youtubeUrl": "https://youtube.com/shorts/yVz2b0yAx3o?feature=share",
       "productUrl": "",
+      "videoTitle": "Perfume em frasco verde — apresentação em vídeo",
+      "videoDescription": "Veja o perfume em frasco verde mostrado no vídeo. Confira a identificação, a concentração, o volume e a variante diretamente na loja antes da compra.",
       "shopeeAffiliateUrl": "https://s.shopee.com.br/6fjd1hUst4"
     },
     {
@@ -213,5 +240,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T14:49:47.418Z"
+  "generatedAt": "2026-12-16T15:04:03.846Z"
 }
