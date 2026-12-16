@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/zat6H9u_xow?is=HhMHsfZHmuvng4sl",
     "https://youtube.com/shorts/L4WJuT6FjY4?is=A6tQ5lWYeFv_SSbI",
     "https://youtube.com/shorts/V_EOZm5uC2g?is=IgmVTKIjDTTuI6a3",
     "https://youtube.com/shorts/IpiW2_D-Df8?is=scGL-aO8h7qkbn2A",
@@ -37,6 +38,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/zat6H9u_xow?is=HhMHsfZHmuvng4sl",
+      "productUrl": "",
+      "videoTitle": "Tênis Casual Masculino F1RS",
+      "videoDescription": "O vídeo apresenta modelos de tênis casual em diferentes cores, destacando detalhes do design, cadarços e o nome F1RS visível na lingueta. O calçado é exibido em cenas de uso na rua e em planos estáticos.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/1Li9yDkSBP"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/L4WJuT6FjY4?is=A6tQ5lWYeFv_SSbI",
       "productUrl": "",
@@ -264,5 +272,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T15:57:52.119Z"
+  "generatedAt": "2026-12-16T19:21:07.102Z"
 }
