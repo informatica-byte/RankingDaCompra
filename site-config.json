@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/nCshJY9cuAQ?is=gdeAXm1P1pxW7nCH",
     "https://youtube.com/shorts/u2EeAjl4820?is=OT_FQWdjJoN1ddB-",
     "https://youtube.com/shorts/zat6H9u_xow?is=HhMHsfZHmuvng4sl",
     "https://youtube.com/shorts/L4WJuT6FjY4?is=A6tQ5lWYeFv_SSbI",
@@ -39,6 +40,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/nCshJY9cuAQ?is=gdeAXm1P1pxW7nCH",
+      "productUrl": "",
+      "videoTitle": "Apresentação da máscara acidificante Chikas Combinación Mucho Brilho para cabelos",
+      "videoDescription": "O vídeo apresenta a máscara acidificante Chikas Combinación Mucho Brilho, exibindo o frasco do produto e uma pessoa aplicando a fórmula nos cabelos em um ambiente de banheiro, seguida pelo enxágue após o tempo indicado e o resultado final dos fios.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/50bSLf1afp"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/u2EeAjl4820?is=OT_FQWdjJoN1ddB-",
       "productUrl": "",
@@ -280,5 +288,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T19:26:10.052Z"
+  "generatedAt": "2026-12-16T19:31:29.139Z"
 }
