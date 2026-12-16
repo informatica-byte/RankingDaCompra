@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/P5AGwYEcSq8?is=o7DzaIEx8DTWnnKr",
     "https://youtube.com/shorts/nCshJY9cuAQ?is=gdeAXm1P1pxW7nCH",
     "https://youtube.com/shorts/u2EeAjl4820?is=OT_FQWdjJoN1ddB-",
     "https://youtube.com/shorts/zat6H9u_xow?is=HhMHsfZHmuvng4sl",
@@ -40,6 +41,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/P5AGwYEcSq8?is=o7DzaIEx8DTWnnKr",
+      "productUrl": "",
+      "videoTitle": "Patinete infantil azul de três rodas com luzes LED",
+      "videoDescription": "O vídeo apresenta um patinete infantil de cor azul com três rodas equipadas com luzes LED. Mostra detalhes como o guidão ajustável com inscrição visível, a base estampada, o freio traseiro acionado pelo pé e o uso do produto em uma área externa por uma criança utilizando equipamentos de proteção.",
+      "mercadoLivreAffiliateUrl": "https://meli.la/2HDSxu6"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/nCshJY9cuAQ?is=gdeAXm1P1pxW7nCH",
       "productUrl": "",
@@ -288,5 +296,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T19:31:29.139Z"
+  "generatedAt": "2026-12-16T19:47:08.662Z"
 }
