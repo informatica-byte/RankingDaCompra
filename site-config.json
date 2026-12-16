@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/u2EeAjl4820?is=OT_FQWdjJoN1ddB-",
     "https://youtube.com/shorts/zat6H9u_xow?is=HhMHsfZHmuvng4sl",
     "https://youtube.com/shorts/L4WJuT6FjY4?is=A6tQ5lWYeFv_SSbI",
     "https://youtube.com/shorts/V_EOZm5uC2g?is=IgmVTKIjDTTuI6a3",
@@ -38,6 +39,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/u2EeAjl4820?is=OT_FQWdjJoN1ddB-",
+      "productUrl": "",
+      "videoTitle": "Sapatilha Pedal X",
+      "videoDescription": "Vídeo apresenta uma sapatilha esportiva preta com fechamento por tiras aderentes e inscrições visíveis contendo a marca Pedal X. O material possui textura telada. O conteúdo exibe a sapatilha em detalhes de acabamento e sendo utilizada por uma pessoa durante a prática de ciclismo em uma via asfaltada.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/5VXiwFyxzy"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/zat6H9u_xow?is=HhMHsfZHmuvng4sl",
       "productUrl": "",
@@ -272,5 +280,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T19:21:07.102Z"
+  "generatedAt": "2026-12-16T19:26:10.052Z"
 }
