@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/IpiW2_D-Df8?is=scGL-aO8h7qkbn2A",
     "https://youtube.com/shorts/EClXVcGBUjY?is=RuUyZ_HlpzgScPM2",
     "https://youtube.com/shorts/rcuAJtQ3-WA?is=O_u9D7bhpk0TaQA3",
     "https://youtube.com/shorts/_h_jEEbKK6A?is=QW4u6bvkq90fSTOK",
@@ -34,6 +35,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/IpiW2_D-Df8?is=scGL-aO8h7qkbn2A",
+      "productUrl": "",
+      "videoTitle": "Toalhas Umedecidas Puro Amor Premium",
+      "videoDescription": "O vídeo apresenta a caixa e o pacote de toalhas umedecidas Puro Amor Premium. Mostra uma embalagem do tipo caixa contendo 500 unidades e pacotes individuais com 100 toalhas cada, medindo 15cm x 14cm, equipados com tampa flip top. A gravação também exibe o uso do produto em uma situação cotidiana com um bebê.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/AUwOcTiVnK"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/EClXVcGBUjY?is=RuUyZ_HlpzgScPM2",
       "productUrl": "",
@@ -240,5 +248,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T15:04:03.846Z"
+  "generatedAt": "2026-12-16T15:19:40.661Z"
 }
