@@ -8,7 +8,7 @@ export async function buildVideoPages(root=process.cwd(),{refresh=false}={}){
  const items=JSON.parse(await readFile(resolve(root,'videos/dados.json'),'utf8'));
  let metadata={};try{metadata=JSON.parse(await readFile(resolve(root,'videos/metadata.json'),'utf8'));}catch{}
  if(refresh){
-  const queue=items.filter(item=>!metadata[item.videoId]?.uploadDate||!metadata[item.videoId]?.title);
+  const queue=items.filter(item=>!metadata[item.videoId]?.uploadDate||(/^Confira o produto na /.test(item.title)&&!metadata[item.videoId]?.title));
   const run=async()=>{while(queue.length){const item=queue.shift();try{
    const r=await fetch('https://www.youtube.com/watch?v='+item.videoId,{signal:AbortSignal.timeout(12000)});if(!r.ok)continue;
    const found=parseYoutubeMetadata(await r.text(),item.videoId),previous=metadata[item.videoId]||{};

@@ -1,5 +1,50 @@
 [
   {
+    "id": "video_rcuAJtQ3-WA",
+    "videoId": "rcuAJtQ3-WA",
+    "title": "Confira o produto na Mercado Livre",
+    "category": "Mercado Livre",
+    "categoryId": "mercado_livre",
+    "image": "/og-ranking-da-compra.png",
+    "affiliate": "https://meli.la/33WZsri",
+    "offers": [
+      {
+        "store": "Mercado Livre",
+        "url": "https://meli.la/33WZsri"
+      }
+    ]
+  },
+  {
+    "id": "video__h_jEEbKK6A",
+    "videoId": "_h_jEEbKK6A",
+    "title": "Confira o produto na Shopee",
+    "category": "Shopee",
+    "categoryId": "shopee",
+    "image": "/og-ranking-da-compra.png",
+    "affiliate": "https://s.shopee.com.br/6AnPEy3SsL",
+    "offers": [
+      {
+        "store": "Shopee",
+        "url": "https://s.shopee.com.br/6AnPEy3SsL"
+      }
+    ]
+  },
+  {
+    "id": "video_cmFtnGhywcI",
+    "videoId": "cmFtnGhywcI",
+    "title": "Confira o produto na Shopee",
+    "category": "Shopee",
+    "categoryId": "shopee",
+    "image": "/og-ranking-da-compra.png",
+    "affiliate": "https://s.shopee.com.br/5qAYpy66tZ",
+    "offers": [
+      {
+        "store": "Shopee",
+        "url": "https://s.shopee.com.br/5qAYpy66tZ"
+      }
+    ]
+  },
+  {
     "id": "video_EQf_1Vi1UGk",
     "videoId": "EQf_1Vi1UGk",
     "title": "Tênis casual com solado colorido",
