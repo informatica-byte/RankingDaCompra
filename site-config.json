@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/ZEE2N2R4JJI?is=ElZtSADUqSbF13C8",
     "https://youtube.com/shorts/XAcdsqWVVJU?is=R9IMTVSu0Y8PtyYV",
     "https://youtube.com/shorts/3dYsLltnt3Y?is=ZXuefxQ0qpJWiHGF",
     "https://youtube.com/shorts/_7jui2m_oKo?is=MRX7GrzlPDmVmYpk",
@@ -49,6 +50,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/ZEE2N2R4JJI?is=ElZtSADUqSbF13C8",
+      "productUrl": "",
+      "videoTitle": "Conjunto de sandálias e bolsas infantis com detalhes de margarida",
+      "videoDescription": "O vídeo apresenta pares de sandálias infantis acompanhadas de bolsas combinando, disponíveis em opções de cores como rosa e preto. Cada peça possui um aplique em formato de flor com miolo amarelo. Uma criança aparece calçando um dos pares e caminhando com a bolsa correspondente. Conteúdo demonstrativo sem dados de especificações técnicas ou materiais.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/9KkTFfpHAE"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/XAcdsqWVVJU?is=R9IMTVSu0Y8PtyYV",
       "productUrl": "",
@@ -359,5 +367,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T11:49:07.080Z"
+  "generatedAt": "2026-12-17T21:43:01.127Z"
 }
