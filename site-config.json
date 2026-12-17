@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/KGHV9UBKgJ4?is=bL94crkrA_MPNZA3",
     "https://youtube.com/shorts/ZEE2N2R4JJI?is=ElZtSADUqSbF13C8",
     "https://youtube.com/shorts/XAcdsqWVVJU?is=R9IMTVSu0Y8PtyYV",
     "https://youtube.com/shorts/3dYsLltnt3Y?is=ZXuefxQ0qpJWiHGF",
@@ -50,6 +51,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/KGHV9UBKgJ4?is=bL94crkrA_MPNZA3",
+      "productUrl": "",
+      "videoTitle": "Kit de Perfumes Malih e Loujain Lattafa 100ml",
+      "videoDescription": "O vídeo apresenta duas fragrâncias em frascos de 100 ml com os nomes Malih e Loujain da marca Lattafa, acompanhadas de suas respectivas caixas. Exibe também um homem aplicando um dos perfumes e cenas de apresentação dos produtos.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/4qI3twaao1"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/ZEE2N2R4JJI?is=ElZtSADUqSbF13C8",
       "productUrl": "",
@@ -367,5 +375,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T21:43:01.127Z"
+  "generatedAt": "2026-12-17T21:52:36.201Z"
 }
