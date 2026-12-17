@@ -95,8 +95,10 @@ function render(category = '') {
     const details = element('div', 'details');
     const offer=element('div','offers');
     for(const link of (item.offers?.length?item.offers:[{url:item.affiliate}])){
-      const button=element('a','offer',/(^|\.)(shopee\.com\.br|shope\.ee)$/.test(new URL(link.url).hostname)?'Comprar na Shopee':'Comprar no Mercado Livre');
-      button.href=link.url;button.target='_blank';button.rel='sponsored noopener noreferrer';button.append(element('span','','↗'));
+      const label=/(^|\.)(shopee\.com\.br|shope\.ee)$/.test(new URL(link.url).hostname)?'Comprar na Shopee':'Comprar no Mercado Livre';
+      const button=element('a','offer'),cart=element('span','offer-cart'),arrow=element('span','offer-arrow','↗');
+      cart.setAttribute('aria-hidden','true');cart.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h3l3 16h16l3-11H7"/><circle cx="12" cy="26" r="1.5"/><circle cx="24" cy="26" r="1.5"/></svg>';
+      arrow.setAttribute('aria-hidden','true');button.href=link.url;button.target='_blank';button.rel='sponsored noopener noreferrer';button.append(cart,element('span','offer-label',label),arrow);
       button.addEventListener('click',()=>window.RDCRecordFeedOffer?.({...item,affiliate:link.url}));offer.append(button);
     }
     const secondary = element('div', 'secondary');

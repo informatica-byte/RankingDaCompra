@@ -52,3 +52,4 @@ footer>a{min-height:44px;display:flex;align-items:center;padding:4px}
 /* Destaque de compra para Shopee e Mercado Livre no feed. */
 .offer{background:#ff8c32;color:#183126;border-color:#ffbd7f;box-shadow:0 7px 22px #ff8c3240}
 .offer:hover,.offer:focus-visible{background:#ffab60}
+.offer{gap:12px;min-height:60px;padding:10px 14px}.offer-cart{display:flex;flex:0 0 38px;width:38px;height:38px;align-items:center;justify-content:center;border-radius:10px;background:#fff1e6;color:#d94e24}.offer-cart svg{width:26px;height:26px}.offer-label{flex:1;min-width:0}.offer-arrow{flex:0 0 auto}
