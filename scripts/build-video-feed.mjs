@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 import home from '../informational-home.js';
 import admin from '../video-feed-admin.js';
 
-export const videoHomeAsset = '<script defer src="/video-home.js?v=20261217-orange"></script>';
+export const videoHomeAsset = '<script defer src="/video-home.js?v=20261217-cart"></script>';
 export function withVideoHome(html) {
   return html.replace(/<script defer src="\/video-home\.js[^>]*><\/script>/g, '').replace('</head>', videoHomeAsset + '</head>');
 }
