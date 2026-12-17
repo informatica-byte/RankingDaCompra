@@ -45,13 +45,6 @@
     const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
     host.innerHTML='<details open><summary>🎬 Publicar vídeo</summary><p>Cole o vídeo do YouTube e o link de afiliado da Shopee ou do Mercado Livre.</p><button type="button" data-video-load>Começar a publicar vídeo</button><div data-video-form hidden></div><p role="status" aria-live="polite" data-video-status></p></details>';
     const form=host.querySelector('[data-video-form]'),status=host.querySelector('[data-video-status]'),load=host.querySelector('[data-video-load]');
-    const panel=host.parentElement;
-    if(panel?.id==='admin-content'||panel?.id==='app'){
-      panel.classList.add('video-focus');
-      const toggle=el('button','Mostrar outras ferramentas');toggle.type='button';toggle.className='video-tools-toggle';toggle.setAttribute('aria-expanded','false');
-      toggle.onclick=()=>{const expanded=panel.classList.toggle('video-tools-open');toggle.setAttribute('aria-expanded',String(expanded));toggle.textContent=expanded?'Recolher outras ferramentas':'Mostrar outras ferramentas';};
-      host.after(toggle);
-    }
     let original={},catalogue=[],metadata={},saveConfig,getPublishToken,suggestVideo,pending=false,directPublishEnabled=false,aiBusy=false;
     const addRow=item=>{
       const row=el('details');row.className='video-feed-row';row.open=!item;const rowTitle=el('summary',item?'Vídeo • '+videoId(item.youtubeUrl):'Novo vídeo — cole os links');const body=el('div');body.className='video-feed-row-body';row.append(rowTitle,body);
