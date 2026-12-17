@@ -5,6 +5,11 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/MlIG7DLQZTU?is=aKlGteC_f32J4N-g",
+    "https://youtube.com/shorts/c1chor6ptOs?is=2i4Ms1iSXfanpoOC",
+    "https://youtube.com/shorts/ajiDHo0EAx4?is=06DF-SH-8QVpdAQR",
+    "https://youtube.com/shorts/RFBVm01M6Dw?is=oWtP7sF7aX3RC-Ba",
+    "https://youtube.com/shorts/8HifeO0PHT0?is=Ku6Iaf-6EUpCMAh6",
     "https://youtube.com/shorts/P5AGwYEcSq8?is=o7DzaIEx8DTWnnKr",
     "https://youtube.com/shorts/nCshJY9cuAQ?is=gdeAXm1P1pxW7nCH",
     "https://youtube.com/shorts/u2EeAjl4820?is=OT_FQWdjJoN1ddB-",
@@ -41,6 +46,40 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/MlIG7DLQZTU?is=aKlGteC_f32J4N-g",
+      "productUrl": "",
+      "videoTitle": "Kit Novex Mini- Cronograma Capilar HNR BAMBU + AZEITE DE OLIVA+COLAGENO 210G",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/60TzqzbIhx"
+    },
+    {
+      "youtubeUrl": "https://youtube.com/shorts/c1chor6ptOs?is=2i4Ms1iSXfanpoOC",
+      "productUrl": "",
+      "videoTitle": "Tênis RZ",
+      "videoDescription": "Vídeo apresenta o modelo de tênis RZ, sem cadarços, nas cores preta com solado branco e preta com solado preto, exibindo o calçado em uso ao caminhar.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/4qI2SiWBcR"
+    },
+    {
+      "youtubeUrl": "https://youtube.com/shorts/ajiDHo0EAx4?is=06DF-SH-8QVpdAQR",
+      "productUrl": "",
+      "videoTitle": "Tênis Under Armour Hooper",
+      "videoDescription": "O vídeo apresenta o tênis Under Armour Hooper em uso sobre piso de madeira. O modelo é exibido em detalhes, destacando o cabedal em malha, o ajuste por cadarços e o solado texturizado.",
+      "mercadoLivreAffiliateUrl": "https://meli.la/2YrxL1f"
+    },
+    {
+      "youtubeUrl": "https://youtube.com/shorts/RFBVm01M6Dw?is=oWtP7sF7aX3RC-Ba",
+      "productUrl": "",
+      "videoTitle": "AOC Roku TV de 50 polegadas 4K UHD",
+      "videoDescription": "O vídeo apresenta uma televisão AOC Roku TV de 50 polegadas exibindo conteúdos com resolução 4K UHD e HDR10. Mostra a interface da plataforma Roku TV sendo navegada com o controle remoto, além de cenas de uso em ambiente residencial com pessoas assistindo.",
+      "mercadoLivreAffiliateUrl": "https://meli.la/1dqeth2"
+    },
+    {
+      "youtubeUrl": "https://youtube.com/shorts/8HifeO0PHT0?is=Ku6Iaf-6EUpCMAh6",
+      "productUrl": "",
+      "videoTitle": "Tênis Mizuno Wave Prophecy",
+      "videoDescription": "Vídeo apresenta o tênis Mizuno Wave Prophecy na cor preta, exibindo detalhes do solado vazado, cadarços, acabamento e o calçado em uso ao caminhar em ambiente urbano à noite.",
+      "mercadoLivreAffiliateUrl": "https://meli.la/2WEfDon"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/P5AGwYEcSq8?is=o7DzaIEx8DTWnnKr",
       "productUrl": "",
@@ -296,5 +335,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T19:47:08.662Z"
+  "generatedAt": "2026-12-17T00:15:39.104Z"
 }
