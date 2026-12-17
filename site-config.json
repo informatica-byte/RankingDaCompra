@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/XAcdsqWVVJU?is=R9IMTVSu0Y8PtyYV",
     "https://youtube.com/shorts/3dYsLltnt3Y?is=ZXuefxQ0qpJWiHGF",
     "https://youtube.com/shorts/_7jui2m_oKo?is=MRX7GrzlPDmVmYpk",
     "https://youtube.com/shorts/MlIG7DLQZTU?is=aKlGteC_f32J4N-g",
@@ -48,6 +49,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/XAcdsqWVVJU?is=R9IMTVSu0Y8PtyYV",
+      "productUrl": "",
+      "videoTitle": "Vestido Verde Curto com Alças Delicadas",
+      "videoDescription": "Apresentação visual de um vestido curto na cor verde, exibindo alças delicadas, cintura marcada e saia rodada em ambiente externo.",
+      "mercadoLivreAffiliateUrl": "https://meli.la/1P5xcow"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/3dYsLltnt3Y?is=ZXuefxQ0qpJWiHGF",
       "productUrl": "",
@@ -351,5 +359,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T09:02:17.528Z"
+  "generatedAt": "2026-12-17T11:49:07.080Z"
 }
