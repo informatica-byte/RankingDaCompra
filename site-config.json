@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/ajiDHo0EAx4?is=06DF-SH-8QVpdAQR",
     "https://youtube.com/shorts/RFBVm01M6Dw?is=oWtP7sF7aX3RC-Ba",
     "https://youtube.com/shorts/8HifeO0PHT0?is=Ku6Iaf-6EUpCMAh6",
     "https://youtube.com/shorts/P5AGwYEcSq8?is=o7DzaIEx8DTWnnKr",
@@ -43,6 +44,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/ajiDHo0EAx4?is=06DF-SH-8QVpdAQR",
+      "productUrl": "",
+      "videoTitle": "Tênis Under Armour Hooper",
+      "videoDescription": "O vídeo apresenta o tênis Under Armour Hooper em uso sobre piso de madeira. O modelo é exibido em detalhes, destacando o cabedal em malha, o ajuste por cadarços e o solado texturizado.",
+      "mercadoLivreAffiliateUrl": "https://meli.la/2YrxL1f"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/RFBVm01M6Dw?is=oWtP7sF7aX3RC-Ba",
       "productUrl": "",
@@ -312,5 +320,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T23:59:50.228Z"
+  "generatedAt": "2026-12-17T00:06:03.815Z"
 }
