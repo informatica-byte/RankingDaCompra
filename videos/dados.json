@@ -1,5 +1,21 @@
 [
   {
+    "id": "video_c1chor6ptOs",
+    "videoId": "c1chor6ptOs",
+    "title": "Tênis RZ",
+    "description": "Vídeo apresenta o modelo de tênis RZ, sem cadarços, nas cores preta com solado branco e preta com solado preto, exibindo o calçado em uso ao caminhar.",
+    "category": "Shopee",
+    "categoryId": "shopee",
+    "image": "/og-ranking-da-compra.png",
+    "affiliate": "https://s.shopee.com.br/4qI2SiWBcR",
+    "offers": [
+      {
+        "store": "Shopee",
+        "url": "https://s.shopee.com.br/4qI2SiWBcR"
+      }
+    ]
+  },
+  {
     "id": "video_ajiDHo0EAx4",
     "videoId": "ajiDHo0EAx4",
     "title": "Tênis Under Armour Hooper",
