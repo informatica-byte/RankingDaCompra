@@ -72,5 +72,5 @@ test('cancelamento manual restaura a pausa anterior sem reiniciar prazo ou exclu
  assert.equal(f.writes.length,2);assert.equal(q.state(f.stored.get('demo0')).active,false);assert.equal(f.stored.get('demo0').conferenciaPausada,false);assert.equal(f.stored.get('demo0').preco,123);
 });
 test('ambos os painéis carregam a mesma versão nova da interface, sem mudar o motor seguro',async()=>{
- for(const file of ['dashboard.html','painel-celular.html']){const html=await readFile(new URL('../'+file,import.meta.url),'utf8');assert.match(html,/product-quarantine-panel\.js\?v=20261027-2/);assert.match(html,/product-quarantine\.js\?v=20261027-1/);}
+ for(const file of ['dashboard.html','painel-celular.html']){const html=await readFile(new URL('../'+file,import.meta.url),'utf8');assert.match(html,file==='painel-celular.html'?/product-quarantine-panel\.js\?v=20261217-short/:/product-quarantine-panel\.js\?v=20261027-2/);assert.match(html,/product-quarantine\.js\?v=20261027-1/);}
 });

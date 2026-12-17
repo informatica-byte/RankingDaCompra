@@ -96,7 +96,7 @@
  }
  function initAdmin(){
   const note=document.createElement('p');note.className='info-admin-note';note.textContent='Modo informativo ativo: os preços históricos são preservados internamente, mas não aparecem na vitrine. Novos cadastros não precisam de preço; a conferência diária deixou de ser necessária para publicar.';
-  const form=document.querySelector('#formProduto,#preview');if(form)form.before(note);
+  const form=document.querySelector('#formProduto,#preview');if(form&&location.pathname!=='/painel-celular.html')form.before(note);
   for(const id of ['preco','precoAnterior','precoPromocional','precoShopee','atual','anterior','preco-shopee','nota','selo','ranking','promocaoAtiva','promocaoValidaAte','ofertaRelampagoAtiva','ofertaRelampagoDuracao','duracao']){const input=document.getElementById(id);if(!input)continue;input.required=false;input.dataset.informationalOptional='true';const label=document.querySelector('label[for="'+id+'"]')||(input.previousElementSibling?.tagName==='LABEL'?input.previousElementSibling:null);if(label)label.hidden=true;input.hidden=true;}
   for(const selector of ['.tipos','#duracao-box']){const node=document.querySelector(selector);if(node)node.hidden=true;}
   const help=document.querySelector('#ajuda-marketplace');if(help)help.textContent='Você pode informar uma segunda opção na Shopee sem cadastrar preço. O link permanece no mesmo produto.';
