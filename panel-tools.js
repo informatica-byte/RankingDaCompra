@@ -4,6 +4,7 @@
     'admin-content': [
       ['videos', '🎬', 'Publicar vídeo', ['#video-feed-dashboard']],
       ['produtos', '📦', 'Produtos', ['#formProduto']],
+      ['anuncios', '🔗', 'Anúncios', ['#links-afiliados']],
       ['categorias', '🏷️', 'Categorias', ['#formCategoria']],
       ['divulgacao', '📣', 'Divulgação', ['#central-divulgacao']],
       ['audiencia', '📊', 'Audiência', ['.ga4-audience', '.ga4-legacy']],
@@ -13,7 +14,7 @@
     app: [
       ['videos', '🎬', 'Publicar vídeo', ['#video-feed-mobile']],
       ['produtos', '📦', 'Produtos', ['#link', '#preview']],
-      ['precos', '💰', 'Preços', ['#precos-mobile']],
+      ['anuncios', '🔗', 'Anúncios', ['#links-afiliados', '#precos-mobile']],
       ['escolhas', '🏆', 'Escolhas', ['#best-choices-mobile']],
       ['ranking', '🧭', 'Ranking', ['#ranking-mobile']],
       ['seo', '🔎', 'SEO e foco', ['#focus-mobile', '#seo-opportunities-mobile']],
