@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/RFBVm01M6Dw?is=oWtP7sF7aX3RC-Ba",
     "https://youtube.com/shorts/8HifeO0PHT0?is=Ku6Iaf-6EUpCMAh6",
     "https://youtube.com/shorts/P5AGwYEcSq8?is=o7DzaIEx8DTWnnKr",
     "https://youtube.com/shorts/nCshJY9cuAQ?is=gdeAXm1P1pxW7nCH",
@@ -42,6 +43,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/RFBVm01M6Dw?is=oWtP7sF7aX3RC-Ba",
+      "productUrl": "",
+      "videoTitle": "AOC Roku TV de 50 polegadas 4K UHD",
+      "videoDescription": "O vídeo apresenta uma televisão AOC Roku TV de 50 polegadas exibindo conteúdos com resolução 4K UHD e HDR10. Mostra a interface da plataforma Roku TV sendo navegada com o controle remoto, além de cenas de uso em ambiente residencial com pessoas assistindo.",
+      "mercadoLivreAffiliateUrl": "https://meli.la/1dqeth2"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/8HifeO0PHT0?is=Ku6Iaf-6EUpCMAh6",
       "productUrl": "",
@@ -304,5 +312,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T23:52:30.852Z"
+  "generatedAt": "2026-12-16T23:59:50.228Z"
 }
