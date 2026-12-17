@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/3dYsLltnt3Y?is=ZXuefxQ0qpJWiHGF",
     "https://youtube.com/shorts/_7jui2m_oKo?is=MRX7GrzlPDmVmYpk",
     "https://youtube.com/shorts/MlIG7DLQZTU?is=aKlGteC_f32J4N-g",
     "https://youtube.com/shorts/c1chor6ptOs?is=2i4Ms1iSXfanpoOC",
@@ -47,6 +48,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/3dYsLltnt3Y?is=ZXuefxQ0qpJWiHGF",
+      "productUrl": "",
+      "videoTitle": "Scooter Eletrica Misaki Roxa e Bege",
+      "videoDescription": "O video apresenta uma scooter eletrica nas cores roxa e bege, exibindo o farol dianteiro redondo aceso, a roda dianteira com sistema de freio a disco, o retrovisor e a carenagem lateral com o nome Misaki inscrito sobre um emblema em formato de engrenagem.",
+      "mercadoLivreAffiliateUrl": "https://meli.la/21AnKTw"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/_7jui2m_oKo?is=MRX7GrzlPDmVmYpk",
       "productUrl": "",
@@ -343,5 +351,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T08:48:12.333Z"
+  "generatedAt": "2026-12-17T09:02:17.528Z"
 }
