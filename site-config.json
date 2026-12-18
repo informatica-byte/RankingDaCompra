@@ -5,6 +5,8 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/9r9eywPiXyk?is=8SSHj_aSaT5t8O2Z",
+    "https://youtube.com/shorts/5YKM1_NW8OY?is=2BsQRqJz8ENMrI8H",
     "https://youtube.com/shorts/eNbuIamlEFE?is=_wkDoFcdxuLszID2",
     "https://youtube.com/shorts/TsnV43UbT0c?is=CNlP1S1IqchwE9fb",
     "https://youtube.com/shorts/TJ2GhyQM38s?is=hHWEgKQ_5U0wLSYf",
@@ -58,6 +60,20 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/9r9eywPiXyk?is=8SSHj_aSaT5t8O2Z",
+      "productUrl": "",
+      "videoTitle": "Kit de Escovas de Dente OralGos Elegance com 6 Unidades",
+      "videoDescription": "Vídeo apresenta o kit de escovas de dente OralGos Elegance, que contém 6 unidades em embalagem cilíndrica. O material destaca escovas com mais de 4500 cerdas, identificadas como ULTRA SOFT, além de proteção individual para cada unidade exibida.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/50bVOaYymF"
+    },
+    {
+      "youtubeUrl": "https://youtube.com/shorts/5YKM1_NW8OY?is=2BsQRqJz8ENMrI8H",
+      "productUrl": "",
+      "videoTitle": "Kit de Repuxador e Ventosas para Lataria",
+      "videoDescription": "Vídeo demonstrativo de um kit utilizado para desamassar latarias. Mostra a aplicação de uma ventosa com adesivo na superfície metálica, seguida pelo encaixe e acionamento de um repuxador manual para puxar a área afetada. Também são exibidos os componentes do kit, incluindo diferentes tamanhos de ventosas azuis, a ferramenta principal em tom dourado e uma pistola de cola.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/LpfWHvzZh"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/eNbuIamlEFE?is=_wkDoFcdxuLszID2",
       "productUrl": "",
@@ -431,5 +447,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T10:08:51.832Z"
+  "generatedAt": "2026-12-18T17:20:40.205Z"
 }
