@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/CIniZJpby6s?is=MsxDPznwP8A0lfjg",
     "https://youtube.com/shorts/0tOpo3L7k30?is=SruNedq3aCOsejuW",
     "https://youtube.com/shorts/Av1O9bLXjEA?is=rrcAVes2WXuytLSX",
     "https://youtube.com/shorts/KGHV9UBKgJ4?is=bL94crkrA_MPNZA3",
@@ -53,6 +54,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/CIniZJpby6s?is=MsxDPznwP8A0lfjg",
+      "productUrl": "",
+      "videoTitle": "Máscara de Mergulho com Suporte para Câmera",
+      "videoDescription": "O vídeo apresenta uma máscara de mergulho preta com lentes de tom azulado, que trazem a marcação \"TEMPERED\" e \"CE\" gravadas no vidro. O equipamento inclui um suporte superior adaptado para acoplagem de câmeras de ação. O item é exibido em diferentes situações, incluindo o uso por um mergulhador e em uma maleta de transporte. Não foram informados materiais, dimensões ou especificações técnicas detalhadas.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/40ixggEgfL"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/0tOpo3L7k30?is=SruNedq3aCOsejuW",
       "productUrl": "",
@@ -391,5 +399,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T01:31:24.124Z"
+  "generatedAt": "2026-12-18T09:34:48.020Z"
 }
