@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/eNbuIamlEFE?is=_wkDoFcdxuLszID2",
     "https://youtube.com/shorts/TsnV43UbT0c?is=CNlP1S1IqchwE9fb",
     "https://youtube.com/shorts/TJ2GhyQM38s?is=hHWEgKQ_5U0wLSYf",
     "https://youtube.com/shorts/lUqVO5l8ALU?is=2v43ZkYF9qES5Bt_",
@@ -57,6 +58,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/eNbuIamlEFE?is=_wkDoFcdxuLszID2",
+      "productUrl": "",
+      "videoTitle": "Kit de Shampoo e Condicionador Wella Invigo Nutri-Enrich",
+      "videoDescription": "O vídeo apresenta um conjunto de produtos capilares da linha Wella Professionals, composto por um frasco de shampoo e um frasco de condicionador da linha Invigo Nutri-Enrich, com extrato de goji berry. As embalagens exibem a indicação de 1 litro cada. O material demonstra a aplicação do shampoo e do condicionador nos cabelos, seguidas por imagens de uma pessoa com o cabelo solto.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/8AYWgirliD"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/TsnV43UbT0c?is=CNlP1S1IqchwE9fb",
       "productUrl": "",
@@ -423,5 +431,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T10:05:34.172Z"
+  "generatedAt": "2026-12-18T10:08:51.832Z"
 }
