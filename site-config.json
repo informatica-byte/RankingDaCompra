@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/TJ2GhyQM38s?is=hHWEgKQ_5U0wLSYf",
     "https://youtube.com/shorts/lUqVO5l8ALU?is=2v43ZkYF9qES5Bt_",
     "https://youtube.com/shorts/CIniZJpby6s?is=MsxDPznwP8A0lfjg",
     "https://youtube.com/shorts/0tOpo3L7k30?is=SruNedq3aCOsejuW",
@@ -55,6 +56,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/TJ2GhyQM38s?is=hHWEgKQ_5U0wLSYf",
+      "productUrl": "",
+      "videoTitle": "Sapatilha Náutica",
+      "videoDescription": "O vídeo apresenta um modelo de calçado identificado no texto como \"Sapatilha Náutica\". As imagens mostram o produto em uso em ambiente aquático e rochoso, exibindo um design flexível com estampas geométricas em tons variados. O calçado possui um puxador no calcanhar e sola com relevo aparente. Não foram fornecidos dados técnicos sobre materiais, tabelas de tamanhos ou especificações de resistência e conforto.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/1BOmLOyvhw"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/lUqVO5l8ALU?is=2v43ZkYF9qES5Bt_",
       "productUrl": "",
@@ -407,5 +415,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T09:38:34.912Z"
+  "generatedAt": "2026-12-18T10:02:41.832Z"
 }
