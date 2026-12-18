@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/0tOpo3L7k30?is=SruNedq3aCOsejuW",
     "https://youtube.com/shorts/Av1O9bLXjEA?is=rrcAVes2WXuytLSX",
     "https://youtube.com/shorts/KGHV9UBKgJ4?is=bL94crkrA_MPNZA3",
     "https://youtube.com/shorts/ZEE2N2R4JJI?is=ElZtSADUqSbF13C8",
@@ -52,6 +53,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/0tOpo3L7k30?is=SruNedq3aCOsejuW",
+      "productUrl": "",
+      "videoTitle": "Aparelho de Barbear Made Man",
+      "videoDescription": "Apresentação de um aparelho de barbear com cabo texturizado, lâminas e unidades extras exibidas no vídeo. O material visual mostra o produto e sua embalagem com a inscrição Made Man.",
+      "mercadoLivreAffiliateUrl": "https://meli.la/1CwBiYu"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/Av1O9bLXjEA?is=rrcAVes2WXuytLSX",
       "productUrl": "",
@@ -383,5 +391,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T00:43:03.752Z"
+  "generatedAt": "2026-12-18T00:49:44.066Z"
 }
