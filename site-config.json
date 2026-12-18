@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/oI9H96cYhaE?is=psJW2TcZLEcVnCue",
     "https://youtube.com/shorts/9r9eywPiXyk?is=8SSHj_aSaT5t8O2Z",
     "https://youtube.com/shorts/5YKM1_NW8OY?is=2BsQRqJz8ENMrI8H",
     "https://youtube.com/shorts/eNbuIamlEFE?is=_wkDoFcdxuLszID2",
@@ -60,6 +61,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/oI9H96cYhaE?is=psJW2TcZLEcVnCue",
+      "productUrl": "",
+      "videoTitle": "Samsung Galaxy A37 5G",
+      "videoDescription": "Vídeo apresenta o smartphone Samsung Galaxy A37 5G, destacando a traseira com três lentes de câmera, a menção a 50 MP, tela Super AMOLED de 6,7 polegadas, 256 GB de armazenamento e 8 GB de RAM. Mostra também o uso da câmera para fotografar flores e opções de cores do aparelho com acessórios inclusos.",
+      "mercadoLivreAffiliateUrl": "https://meli.la/2HQr7rf"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/9r9eywPiXyk?is=8SSHj_aSaT5t8O2Z",
       "productUrl": "",
@@ -447,5 +455,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T17:20:40.205Z"
+  "generatedAt": "2026-12-18T23:20:43.693Z"
 }
