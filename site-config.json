@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/TsnV43UbT0c?is=CNlP1S1IqchwE9fb",
     "https://youtube.com/shorts/TJ2GhyQM38s?is=hHWEgKQ_5U0wLSYf",
     "https://youtube.com/shorts/lUqVO5l8ALU?is=2v43ZkYF9qES5Bt_",
     "https://youtube.com/shorts/CIniZJpby6s?is=MsxDPznwP8A0lfjg",
@@ -56,6 +57,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/TsnV43UbT0c?is=CNlP1S1IqchwE9fb",
+      "productUrl": "",
+      "videoTitle": "Creme Dental Colgate Luminous White Glow",
+      "videoDescription": "O vídeo apresenta o creme dental da linha Colgate Luminous White Glow. A embalagem identifica a variante Glow Mint. As imagens mostram três unidades do produto sendo exibidas em uma superfície e a aplicação do creme, que possui coloração branca com pontos azuis, em uma escova de dentes. Não há informações sobre a composição química, resultados clínicos ou dados técnicos adicionais no conteúdo visual disponível.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/BWF9mbDht"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/TJ2GhyQM38s?is=hHWEgKQ_5U0wLSYf",
       "productUrl": "",
@@ -415,5 +423,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T10:02:41.832Z"
+  "generatedAt": "2026-12-18T10:05:34.172Z"
 }
