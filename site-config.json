@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/Av1O9bLXjEA?is=rrcAVes2WXuytLSX",
     "https://youtube.com/shorts/KGHV9UBKgJ4?is=bL94crkrA_MPNZA3",
     "https://youtube.com/shorts/ZEE2N2R4JJI?is=ElZtSADUqSbF13C8",
     "https://youtube.com/shorts/XAcdsqWVVJU?is=R9IMTVSu0Y8PtyYV",
@@ -51,6 +52,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/Av1O9bLXjEA?is=rrcAVes2WXuytLSX",
+      "productUrl": "",
+      "videoTitle": "Aromatizante Little Trees Vanilla Pride",
+      "videoDescription": "O vídeo apresenta o aromatizante automotivo Little Trees com estampa da bandeira e a inscrição Vanilla Pride. São exibidas unidades embaladas individualmente e uma unidade pendurada no retrovisor interno de um veículo.",
+      "mercadoLivreAffiliateUrl": "https://meli.la/1b97VhH"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/KGHV9UBKgJ4?is=bL94crkrA_MPNZA3",
       "productUrl": "",
@@ -375,5 +383,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T21:52:36.201Z"
+  "generatedAt": "2026-12-18T00:43:03.752Z"
 }
