@@ -5,6 +5,7 @@
   "youtubeShowcaseEnabled": true,
   "youtubeShowcaseTitle": "Vídeos do Ranki: produtos em destaque",
   "youtubeShowcaseLinks": [
+    "https://youtube.com/shorts/3KUyhySJTzE?is=YWmEpbVs0NpwowyT",
     "https://youtube.com/shorts/oI9H96cYhaE?is=psJW2TcZLEcVnCue",
     "https://youtube.com/shorts/9r9eywPiXyk?is=8SSHj_aSaT5t8O2Z",
     "https://youtube.com/shorts/5YKM1_NW8OY?is=2BsQRqJz8ENMrI8H",
@@ -61,6 +62,13 @@
     "https://www.youtube.com/watch?v=6igKYCyPTCQ"
   ],
   "youtubeShowcaseItems": [
+    {
+      "youtubeUrl": "https://youtube.com/shorts/3KUyhySJTzE?is=YWmEpbVs0NpwowyT",
+      "productUrl": "",
+      "videoTitle": "Chapéu com aba larga e proteção de nuca",
+      "videoDescription": "O vídeo apresenta um chapéu com aba larga, cobertura para a nuca e cordão de fixação. É exibido em uso próximo a um corpo d'água e em diferentes opções de cores.",
+      "shopeeAffiliateUrl": "https://s.shopee.com.br/5LEMrr0xXf"
+    },
     {
       "youtubeUrl": "https://youtube.com/shorts/oI9H96cYhaE?is=psJW2TcZLEcVnCue",
       "productUrl": "",
@@ -455,5 +463,5 @@
   },
   "giftGuideTitle_black_friday": "Black Friday: como escolher produtos sem cair em preço ilusório",
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T01:23:09.718Z"
+  "generatedAt": "2026-12-19T09:32:26.397Z"
 }
