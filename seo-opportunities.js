@@ -127,8 +127,8 @@
   }
 
   function opportunityAction(item) {
-    if (item.position <= 3 && item.ctr < 3) return "Já aparece no topo: melhorar título e descrição para conquistar mais cliques.";
-    if (item.position <= 10) return "Vitória rápida: alinhar título, introdução e comparação exatamente com esta procura.";
+    if (item.position <= 3 && item.ctr < 3) return "Já aparece no topo: conferir a página e sua consulta antes de propor título e descrição.";
+    if (item.position <= 10) return "Conferir a página e avaliar se título e descrição podem refletir esta procura sem prometer fatos ausentes.";
     if (item.position <= 20) return "Reforçar resposta, critérios reais e links internos de páginas relacionadas.";
     return "Avaliar uma pauta específica somente se a procura combinar com os produtos disponíveis.";
   }
@@ -173,16 +173,6 @@
     return text.slice(0, 81).trimEnd() + "…";
   }
 
-  function suggestedTitle(item) {
-    if (item.kind !== "consulta") return "";
-    const query = String(item.label || "").replace(/\s+/g, " ").trim();
-    if (!query) return "";
-    const prefix = query.charAt(0).toUpperCase() + query.slice(1);
-    const suffix = /melhor|vale a pena|compar/i.test(prefix) ? "" : ": comparação e melhores opções";
-    const title = prefix + suffix;
-    return title.length <= 70 ? title : title.slice(0, 70).replace(/\s+\S*$/, "").replace(/\s+(de|do|da|em|para|com|até)$/i, "");
-  }
-
   function storageRead() {
     try {
       const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -225,8 +215,7 @@
     const outdated = Number.isFinite(importedAge) && importedAge > 7 * 24 * 60 * 60 * 1000;
     const top = report.opportunities.slice(0, 10);
     const rows = top.map((item, index) => {
-      const title = suggestedTitle(item);
-      const value = encodeURIComponent(JSON.stringify({ label: item.label, title }));
+      const value = encodeURIComponent(JSON.stringify({ label: item.label, kind: item.kind }));
       const priority = item.position <= 15 && item.ctr < 3 ? "Alta" : item.position <= 20 ? "Média" : "Analisar";
       const productId = item.kind === "pagina" ? productIdFromPage(item.label) : "";
       const funnel = productId ? internalFunnel.get(productId) : null;
@@ -239,7 +228,7 @@
         : item.action;
       return '<tr><td><span class="seo-rank">#' + (index + 1) + '</span><span class="seo-priority seo-priority-' + priority.toLowerCase().replace("é", "e") + '">' + priority + '</span></td><td><b>' + escapeHtml(shortLabel(item.label)) + '</b><small>' + escapeHtml(action) + '</small></td><td>' + formatNumber(item.impressions) + '</td><td>' + formatNumber(item.ctr, 1) + '%</td><td>' + formatNumber(item.position, 1) + '</td><td class="seo-funnel">' + funnelText + '</td><td><button type="button" data-seo-use="' + value + '">' + (item.kind === "consulta" ? "Usar como pauta" : "Abrir página") + '</button></td></tr>';
     }).join("");
-    result.innerHTML = (!report.sourceDate ? '<div class="seo-recommendation">Data da fonte desconhecida: não confunda importação recente com dados recentes. Informe a data ao importar um novo CSV.</div>' : '') + (outdated ? '<div class="seo-recommendation"><b>Atualize o CSV:</b> a fonte ou a importação deste CSV tem mais de sete dias. Exporte um período recente no Search Console antes de escolher as próximas páginas.</div>' : '') + '<div class="seo-summary"><div><strong>' + formatNumber(report.impressions) + '</strong><span>Impressões no arquivo</span></div><div><strong>' + formatNumber(report.clicks) + '</strong><span>Cliques</span></div><div><strong>' + formatNumber(report.ctr, 1) + '%</strong><span>CTR calculado</span></div><div><strong>' + formatNumber(report.quickWins) + '</strong><span>Vitórias rápidas</span></div></div><div class="seo-recommendation"><b>Prioridade recomendada:</b> trabalhe primeiro nas linhas “Alta”. Para páginas de produto, a coluna “Resultado no Ranking” combina o CSV com as métricas de sete dias já carregadas no painel. Nenhuma alteração é publicada automaticamente.</div><div class="seo-table"><table><thead><tr><th>Prioridade</th><th>Consulta ou página</th><th>Impressões</th><th>CTR</th><th>Posição</th><th>Resultado no Ranking</th><th>Ação</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="seo-date">Exportação: ' + escapeHtml(report.sourceDate || 'não informada') + ' · Período: ' + escapeHtml(report.period || 'não informado') + ' · Importado em ' + escapeHtml(date) + ' · ' + formatNumber(report.sourceRows) + ' linha(s) analisada(s). Pontuação combina impressões, CTR abaixo de 5% e posição média no período do arquivo; não é a posição de hoje. Cliques para lojas não comprovam vendas. O resultado interno considera eventos dos últimos 7 dias e pode ficar vazio para consultas e páginas gerais.</p>';
+    result.innerHTML = (!report.sourceDate ? '<div class="seo-recommendation">Data da fonte desconhecida: não confunda importação recente com dados recentes. Informe a data ao importar um novo CSV.</div>' : '') + (outdated ? '<div class="seo-recommendation"><b>Atualize o CSV:</b> a fonte ou a importação deste CSV tem mais de sete dias. Exporte um período recente no Search Console antes de escolher as próximas páginas.</div>' : '') + '<div class="seo-summary"><div><strong>' + formatNumber(report.impressions) + '</strong><span>Impressões no arquivo</span></div><div><strong>' + formatNumber(report.clicks) + '</strong><span>Cliques</span></div><div><strong>' + formatNumber(report.ctr, 1) + '%</strong><span>CTR calculado</span></div><div><strong>' + formatNumber(report.quickWins) + '</strong><span>Vitórias rápidas</span></div></div><div class="seo-recommendation"><b>Prioridade recomendada:</b> trabalhe primeiro nas linhas “Alta”. Para páginas de produto, a coluna “Resultado no Ranking” combina o CSV com as métricas de sete dias já carregadas no painel. Nenhum título é gerado só pela consulta; confirme o conteúdo da página antes de pedir sugestões à IA. Nenhuma alteração é publicada automaticamente.</div><div class="seo-table"><table><thead><tr><th>Prioridade</th><th>Consulta ou página</th><th>Impressões</th><th>CTR</th><th>Posição</th><th>Resultado no Ranking</th><th>Ação</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="seo-date">Exportação: ' + escapeHtml(report.sourceDate || 'não informada') + ' · Período: ' + escapeHtml(report.period || 'não informado') + ' · Importado em ' + escapeHtml(date) + ' · ' + formatNumber(report.sourceRows) + ' linha(s) analisada(s). Pontuação combina impressões, CTR abaixo de 5% e posição média no período do arquivo; não é a posição de hoje. Cliques para lojas não comprovam vendas. O resultado interno considera eventos dos últimos 7 dias e pode ficar vazio para consultas e páginas gerais.</p>';
   }
 
   function useOpportunity(root, encoded) {
@@ -251,13 +240,12 @@
       return;
     }
     const queryFields = [document.getElementById("weekly-ranking-query"), document.getElementById("ranking-termo")].filter(Boolean);
-    const titleFields = [document.getElementById("weekly-ranking-seo-title"), document.getElementById("ranking-titulo-seo")].filter(Boolean);
     queryFields.forEach((field) => { field.value = item.label; field.dispatchEvent(new Event("input", { bubbles: true })); });
-    titleFields.forEach((field) => { if (item.title) field.value = item.title; field.dispatchEvent(new Event("input", { bubbles: true })); });
+    // Uma consulta isolada não comprova o conteúdo da página; não preencher título automaticamente.
     const destination = document.getElementById("weekly-ranking-admin") || document.getElementById("ranking-mobile");
     destination?.scrollIntoView({ behavior: "smooth", block: "start" });
     const status = root.querySelector("[data-seo-status]");
-    if (status) status.textContent = "Pauta preenchida no ranking. Confira os produtos e aprove antes de publicar.";
+    if (status) status.textContent = "Consulta preenchida como pauta. Confira página, variante e fontes antes de sugerir título ou descrição com a IA; aprove antes de publicar.";
   }
 
   function injectStyles() {
