@@ -34,6 +34,7 @@ const playback = window.RDCVideoPlayback.create({
     const index = Number(card.dataset.index);
     counter.textContent = `${index + 1} / ${shown.length}`;
     updateNavigation(index);
+    window.RDCRecordFeedView?.(shown[index]);
   }
 });
 playback.setVisible(!document.hidden);
@@ -68,6 +69,8 @@ function play(card, item, muted = false) {
       activeController = event.target;soundButton.disabled = false;
       if (actualMuted) event.target.mute(); else event.target.unMute();
       event.target.playVideo();
+    },onStateChange:event => {
+      if(event.data===YT.PlayerState.PLAYING)window.RDCRecordFeedPlay?.(item);
     },onAutoplayBlocked:event => {
       if (fallbackTried || !iframe.isConnected || document.hidden) return;
       fallbackTried = true;actualMuted = true;updateSoundButton(card);
