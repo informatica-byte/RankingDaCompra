@@ -53,3 +53,13 @@ footer>a{min-height:44px;display:flex;align-items:center;padding:4px}
 .offer{background:#ff8c32;color:#183126;border-color:#ffbd7f;box-shadow:0 7px 22px #ff8c3240}
 .offer:hover,.offer:focus-visible{background:#ffab60}
 .offer{gap:12px;min-height:60px;padding:10px 14px}.offer-cart{display:flex;flex:0 0 38px;width:38px;height:38px;align-items:center;justify-content:center;border-radius:10px;background:#fff1e6;color:#d94e24}.offer-cart svg{width:26px;height:26px}.offer-label{flex:1;min-width:0}.offer-arrow{flex:0 0 auto}
+
+/* Keep Shorts vertical and use the surrounding space as part of the design. */
+.player{justify-content:center;background:radial-gradient(ellipse at center,#234d3c 0%,#10271e 55%,#08150f 100%)}
+.player iframe{width:auto;height:100%;max-width:100%;aspect-ratio:9/16;flex:0 0 auto}
+@media(max-width:599px){
+ .intro{padding:7px 18px 9px}
+ .intro .eyebrow,.intro p{display:none}
+ .intro h1{font-size:16px;line-height:1.2;letter-spacing:-.3px;margin:0}
+ nav{padding-bottom:9px}
+}
