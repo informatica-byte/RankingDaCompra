@@ -63,3 +63,40 @@ footer>a{min-height:44px;display:flex;align-items:center;padding:4px}
  .intro h1{font-size:16px;line-height:1.2;letter-spacing:-.3px;margin:0}
  nav{padding-bottom:9px}
 }
+
+/* Give the video and the offer their own space on medium screens. */
+@media (min-width:600px) and (max-width:899px) and (min-height:501px){
+ .app{max-width:900px;border:0;box-shadow:0 18px 60px #153d2b18}
+ header{padding:10px 24px}
+ .intro{display:none}
+ nav{padding:0 24px 10px}
+ main{margin:0 16px;border-radius:22px;box-shadow:0 14px 36px #153d2b1c}
+ .poster{width:calc(100% - 290px);padding:24px}
+ .shade{right:290px;background:linear-gradient(180deg,#08150d36,transparent 30%,#08150d36)}
+ .details{left:auto;right:0;top:0;bottom:0;width:290px;display:flex;flex-direction:column;justify-content:center;padding:22px;background:#fff;color:#173729}
+ .details h2{font-size:clamp(19px,2.7vw,24px);line-height:1.22;-webkit-line-clamp:4;margin:10px 0 16px}
+ .details .kicker{color:#116149}
+ .details .secondary{flex-wrap:wrap;gap:0 14px}
+ .details .secondary a{color:#416354;font-size:11px}
+ .details .disclosure{color:#66746d;margin-top:10px}
+ .player,.card:has(.offers>a:nth-child(2)) .player{inset:0 290px 0 0}
+ .close{right:302px}
+ .start{left:calc((100% - 290px)/2);top:47%}
+ footer{justify-content:center;gap:18px}
+}
+
+/* A clearer product panel without shrinking the portrait video. */
+@media (max-width:599px){
+ main{box-shadow:0 10px 28px #153d2b20}
+ nav button{font-weight:700}
+ .details{padding:14px 16px 16px;background:linear-gradient(180deg,#0b2119f2,#0b2119 25%)}
+ .details h2{margin:5px 0 10px;line-height:1.2}
+ .offer{min-height:56px;border-radius:15px}
+ .secondary a{font-size:11px}
+ .step-video{box-shadow:0 3px 12px #153d2b18}
+}
+@media (prefers-reduced-motion:no-preference){
+ .offer,.step-video,nav button{transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease}
+ .offer:hover,.offer:focus-visible{transform:translateY(-2px);box-shadow:0 11px 26px #ff8c3250}
+ .step-video:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 15px #153d2b22}
+}
